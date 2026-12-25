@@ -239,6 +239,18 @@ section{padding-block:96px}
 .dif .medidor i{display:block;height:100%;background:#10897A}
 @media (max-width:560px){.dif{grid-template-columns:1fr}.dif .ent{border-right:0;border-bottom:1px solid #DCE1EC}}
 
+/* mesa: duas telas de celular apoiadas num painel */
+.mesa{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px 34px 0;border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#16253D,#0E1829);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.midia--mesa{padding:0}
+.mesa .fone{border:4px solid #1E2C45;border-bottom:0;border-radius:22px 22px 0 0}
+.mesa .fone img{aspect-ratio:9/16}
+.mesa .fone + .fone{margin:24px 0 -24px}
+@media (max-width:520px){
+  .mesa{gap:12px;padding:20px 18px 0}
+  .mesa .fone + .fone{margin:14px 0 -14px}
+  .mesa .fone{border-width:3px;border-bottom:0;border-radius:16px 16px 0 0}
+}
+
 /* serviços */
 .servicos{background:var(--navy);border-block:1px solid var(--linha)}
 .matriz{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
@@ -372,7 +384,7 @@ section{padding-block:96px}
     </div>
     <div class="wrap">
       <div class="numeros">
-        <div data-alvo data-nota="no ar ou em teste"><b>12</b><span>projetos no ar ou em teste</span></div>
+        <div data-alvo data-nota="no ar ou em teste"><b>14</b><span>projetos no ar ou em teste</span></div>
         <div data-alvo data-nota="390 · 820 · 1280 px"><b>3 telas</b><span>celular, tablet e computador conferidos em cada entrega</span></div>
         <div data-alvo data-nota="planos grátis"><b>R$ 0</b><span>de mensalidade de software nos sistemas entregues</span></div>
         <div data-alvo data-nota="dados protegidos"><b>LGPD</b><span>login, permissões e dados protegidos desde o início</span></div>
@@ -514,6 +526,25 @@ section{padding-block:96px}
         </div>
       </article>
 
+      <article class="caso">
+        <div class="midia midia--mesa">
+          <div class="mesa">
+            <figure class="tela fone foco" data-alvo data-nota="laudos do dia"><img src="img/foccus-laudos-cel.jpg" alt="Portal do Foccus no celular: laudos liberados, com busca, filtro por período e download de todos em ZIP" loading="lazy" width="640" height="1138"></figure>
+            <figure class="tela fone foco" data-alvo data-nota="PDF com QR Code"><img src="img/foccus-laudo-cel.jpg" alt="Laudo de hemograma e bioquímica do Foccus aberto no celular, com QR Code de conferência no rodapé" loading="lazy" width="640" height="1138"></figure>
+          </div>
+        </div>
+        <div class="info">
+          <div class="protocolo"><b>P14-26</b><span class="status status--dev">● Em desenvolvimento</span></div>
+          <h4>Sistema e portal de laudos do Foccus</h4>
+          <dl class="laudo">
+            <div><dt>Queixa</dt><dd>Laboratório de Goiânia com um sistema alugado do qual usa <b>menos da metade</b>, e o estoque controlado à mão.</dd></div>
+            <div><dt>Conduta</dt><dd>Sistema próprio, da <b>entrada da amostra à liberação do laudo</b>, com financeiro e estoque que baixa sozinho a cada exame. Do outro lado, o <b>portal das clínicas</b>: pedido, coleta, laudos e extrato.</dd></div>
+            <div><dt>Evolução</dt><dd>Em teste com dados fictícios. A clínica acha o laudo por animal, tutor ou período e baixa um por um ou <b>todos de uma vez</b>. O laudo compara com os exames anteriores do animal.</dd></div>
+          </dl>
+          <div class="chips"><span>Cloudflare Workers</span><span>banco D1</span><span>laudo evolutivo</span><span>testes automáticos</span></div>
+        </div>
+      </article>
+
       <div class="cartoes">
         <article class="cartao" data-alvo data-nota="uma página por exame">
           <div class="capa foco"><img src="img/ifvet-inicio.jpg" alt="Página inicial do site do IFVET" loading="lazy" width="1400" height="875"></div>
@@ -605,6 +636,28 @@ section{padding-block:96px}
             <div><dt>Evolução</dt><dd>Sistema próprio, sem mensalidade. Serve igual para clínica veterinária, banho e tosa ou hospital.</dd></div>
           </dl>
           <a class="link" href="https://www.acasambar.com.br" target="_blank" rel="noopener">Ver o site no ar ↗</a>
+        </div>
+      </article>
+
+      <div class="grupo"><h3>Aplicativos</h3><span class="mono">idiomas · celular</span></div>
+
+      <article class="caso">
+        <div class="midia midia--mesa">
+          <div class="mesa">
+            <figure class="tela fone foco" data-alvo data-nota="comece por aqui"><img src="img/hanbit-inicio.jpg" alt="Tela inicial do Hanbit, com o convite para começar pelo alfabeto coreano" loading="lazy" width="640" height="1138"></figure>
+            <figure class="tela fone foco" data-alvo data-nota="do alfabeto à frase"><img src="img/hanbit-aprender.jpg" alt="Trilha do Hanbit: vogais, consoantes e as próximas lições do alfabeto" loading="lazy" width="640" height="1138"></figure>
+          </div>
+        </div>
+        <div class="info">
+          <div class="protocolo"><b>P13-26</b><span class="status">● No ar</span></div>
+          <h4>Hanbit: coreano do zero, em português</h4>
+          <dl class="laudo">
+            <div><dt>Queixa</dt><dd>Querer aprender coreano <b>sem saber ler uma letra</b>, com explicação em português e sem pagar por isso.</dd></div>
+            <div><dt>Conduta</dt><dd>Uma trilha que começa pelo <b>alfabeto</b> e chega ao que cobra o <b>TOPIK I</b>, a prova oficial de coreano para iniciantes. Junto vêm áudio, jogos, diálogos, leitura e simulados.</dd></div>
+            <div><dt>Evolução</dt><dd>Em 2 minutos a pessoa lê a primeira palavra. Depois, cada palavra volta para revisão antes de ser esquecida. <b>Grátis, sem cadastro</b> e funciona sem internet.</dd></div>
+          </dl>
+          <div class="chips"><span>instala no celular</span><span>funciona offline</span><span>Cloudflare Pages</span></div>
+          <a class="link" href="https://hanbit-e7a.pages.dev/" target="_blank" rel="noopener">Abrir o Hanbit ↗</a>
         </div>
       </article>
     </div>
