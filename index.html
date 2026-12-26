@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1424">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F3F6FA'/%3E%3Ctext x='9' y='44' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%230F1A2C'%3EFR%3C/text%3E%3Crect x='50' y='20' width='5' height='26' rx='2.5' fill='%2310897A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1A2B'/%3E%3Ctext x='7' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23fff'%3EFR%3C/text%3E%3Crect x='47' y='24' width='11' height='20' fill='%232BC4AC'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FR Dev · Fábio Ranyeri">
-<meta property="og:description" content="Patologista veterinário que constrói sites e sistemas para clínicas e laboratórios.">
+<meta property="og:title" content="FR Dev · Sistemas e sites para o seu negócio">
+<meta property="og:description" content="Sites, agendas online e sistemas feitos sob medida para o seu negócio. FR Dev, Fortaleza-CE.">
 <meta property="og:image" content="https://frdevbr.github.io/img/compartilhar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FR Dev · Sites e sistemas para o mundo veterinário">
+<meta property="og:image:alt" content="FR Dev · Sistemas e sites para o seu negócio">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="pt_BR">
-<title>FR Dev · Fábio Ranyeri</title>
-<meta name="description" content="Fábio Ranyeri, patologista veterinário que cria sites e sistemas para clínicas e laboratórios.">
+<title>FR Dev · Sistemas e sites para o seu negócio</title>
+<meta name="description" content="Sites, agendas online e sistemas feitos sob medida para o seu negócio. FR Dev, Fortaleza-CE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -331,20 +331,45 @@ section{padding-block:96px}
   #notas,#reticulo{display:none!important}
   html.com-reticulo, html.com-reticulo *{cursor:auto!important}
 }
+
+/* marca nova: FR + cursor em bloco + Dev */
+@font-face{font-family:"Schibsted Grotesk";src:url(fontes/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+.logo{display:inline-flex;align-items:baseline;font:800 27px/1 "Schibsted Grotesk",var(--f-titulo);letter-spacing:-.035em;color:var(--branco);text-decoration:none}
+.logo i{display:block;width:.42em;height:.7em;margin:0 .1em 0 .07em;background:var(--mint);animation:cursor-pisca 1.1s steps(1) 4}
+.rodape .logo{font-size:18px;margin-right:8px}
+@keyframes cursor-pisca{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+
+/* ficha de requisição (contato) */
+.requisicao{width:min(720px,100%);text-align:left;background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.requisicao label{display:grid;gap:7px;min-width:0;font-weight:600;font-size:15px}
+.requisicao .cheio{grid-column:1/-1}
+.requisicao input,.requisicao textarea,.requisicao select{width:100%;min-width:0;min-height:48px;padding:11px 14px;border-radius:10px;border:1px solid #3A4E6F;background:var(--noite);color:var(--branco);font:400 16px/1.5 var(--f-texto)}
+.requisicao textarea{min-height:116px;resize:vertical}
+.requisicao ::placeholder{color:#8291A8;opacity:1}
+.requisicao .envio{display:flex;flex-wrap:wrap;gap:12px}
+.requisicao button{font-family:inherit;cursor:pointer}
+.requisicao p{color:var(--suave);font-size:14px}
+.requisicao #st:empty{display:none}
+.requisicao #st{color:var(--mint);font-size:15px}
+.canal a{text-decoration:none}
+.revolver{transition:opacity .2s,visibility .2s}
+@media (max-width:900px){.revolver:has(a[data-sec="contato"].ativo){opacity:0;visibility:hidden}}
+@media (max-width:560px){.requisicao{grid-template-columns:1fr}.requisicao .botao{width:100%;justify-content:center}}
 </style>
 
 </head>
 <body>
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="FR Dev, início"><span class="selo" aria-hidden="true">FR<i></i></span><span>FR <b>Dev</b></span></a>
+    <a class="logo" href="#inicio" aria-label="FR Dev, início">FR<i></i>Dev</a>
     <nav class="menu" aria-label="Seções">
       <a href="#sobre">Sobre</a>
       <a href="#casos">Projetos</a>
       <a href="#servicos">Serviços</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="botao botao--cheio" href="https://wa.me/5585997712690?text=Ol%C3%A1%2C%20F%C3%A1bio!%20Vi%20o%20portf%C3%B3lio%20da%20FR%20Dev." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <a class="botao botao--cheio" href="#contato">Contar meu caso</a>
   </div>
 </header>
 
@@ -353,11 +378,11 @@ section{padding-block:96px}
     <div class="wrap heroi">
       <div>
         <p class="olho"><span class="aum">4×</span>FR Dev · Fortaleza-CE</p>
-        <h1>Olá, eu sou Fábio. <em>Patologista que constrói sistemas.</em></h1>
-        <p class="lead">Passo o dia olhando lâmina e conhecendo a rotina de clínicas e laboratórios por dentro. Com isso, crio <b>sites, portais de laudo e sistemas de gestão</b> que resolvem o que trava o dia a dia.</p>
+        <h1>Olá, eu sou Fábio. <em>Construo sites e sistemas para o seu negócio.</em></h1>
+        <p class="lead">Sou patologista: meu trabalho é achar a causa do problema. Faço o mesmo com a rotina da sua empresa e crio <b>sites, agendas, portais e sistemas de gestão</b> que resolvem o que trava o dia a dia.</p>
         <div class="acoes">
           <a class="botao botao--cheio" href="#casos" data-alvo data-nota="comece por aqui">Ver projetos</a>
-          <a class="botao" href="https://wa.me/5585997712690?text=Ol%C3%A1%2C%20F%C3%A1bio!%20Vi%20o%20portf%C3%B3lio%20da%20FR%20Dev." target="_blank" rel="noopener" data-alvo data-nota="orçamento sem compromisso">Pedir um orçamento</a>
+          <a class="botao" href="#contato" data-alvo data-nota="orçamento sem compromisso">Pedir um orçamento</a>
         </div>
         <div class="autor" data-alvo data-nota="quem faz">
           <img src="img/fabio.jpg" alt="" width="768" height="1024">
@@ -386,7 +411,7 @@ section{padding-block:96px}
       <div class="numeros">
         <div data-alvo data-nota="no ar ou em teste"><b>14</b><span>projetos no ar ou em teste</span></div>
         <div data-alvo data-nota="390 · 820 · 1280 px"><b>3 telas</b><span>celular, tablet e computador conferidos em cada entrega</span></div>
-        <div data-alvo data-nota="planos grátis"><b>R$ 0</b><span>de mensalidade de software nos sistemas entregues</span></div>
+        <div data-alvo data-nota="fica com você"><b>É seu</b><span>domínio, dados e acessos no nome da sua empresa</span></div>
         <div data-alvo data-nota="dados protegidos"><b>LGPD</b><span>login, permissões e dados protegidos desde o início</span></div>
       </div>
     </div>
@@ -585,7 +610,7 @@ section{padding-block:96px}
           <div class="corpo">
             <div class="protocolo"><b>P10-26</b><span class="status">● No ar</span></div>
             <h4>Site do Laforvet</h4>
-            <p>Os 111 exames separados por área, pedido de busca de material pelo WhatsApp com a mensagem pronta e os horários de cada dia.</p>
+            <p>Os exames separados por área, pedido de busca de material pelo WhatsApp com a mensagem pronta e os horários de cada dia.</p>
             <a class="link" href="https://www.laforvet.com.br" target="_blank" rel="noopener">laforvet.com.br ↗</a>
           </div>
         </article>
@@ -633,7 +658,7 @@ section{padding-block:96px}
           <dl class="laudo">
             <div><dt>Queixa</dt><dd>Casa Âmbar (fisioterapia, estética, Pilates e Yoga) pagava um sistema genérico que não seguia as regras da casa.</dd></div>
             <div><dt>Conduta</dt><dd><b>Agenda</b> de todos os profissionais lado a lado, <b>comanda e caixa</b>, taxas da maquininha, <b>comissão automática</b>, ficha com anamnese e contrato assinado no celular. No celular, a agenda vira lista do dia, semana e mês, como nos apps.</dd></div>
-            <div><dt>Evolução</dt><dd>Sistema próprio, sem mensalidade. Serve igual para clínica veterinária, banho e tosa ou hospital.</dd></div>
+            <div><dt>Evolução</dt><dd>Sistema próprio, com as regras da casa. A mesma ideia serve para clínica, estúdio, salão ou qualquer equipe que trabalha com hora marcada.</dd></div>
           </dl>
           <a class="link" href="https://www.acasambar.com.br" target="_blank" rel="noopener">Ver o site no ar ↗</a>
         </div>
@@ -671,7 +696,7 @@ section{padding-block:96px}
         <p>Cada sistema segue o jeito da sua equipe trabalhar. O domínio, os dados e os acessos ficam no nome da sua empresa.</p>
       </div>
       <div class="matriz">
-        <div data-alvo data-nota="a porta de entrada"><span class="rot mono">site</span><h4>Site institucional</h4><p>Exames ou serviços, contato, WhatsApp e páginas pensadas para aparecer no Google.</p><span class="preco">a partir de R$ 800</span></div>
+        <div data-alvo data-nota="a porta de entrada"><span class="rot mono">site</span><h4>Site institucional</h4><p>Serviços, contato, WhatsApp e páginas pensadas para aparecer no Google.</p><span class="preco">sob orçamento</span></div>
         <div data-alvo data-nota="laudo chega sozinho"><span class="rot mono">laudos</span><h4>Portal de laudos</h4><p>Clínica e tutor recebem o laudo sozinhos, com login, histórico guardado e aviso por e-mail.</p><span class="preco">sob orçamento</span></div>
         <div data-alvo data-nota="vários profissionais"><span class="rot mono">agenda</span><h4>Agenda e comanda</h4><p>Agenda de vários profissionais, comanda, caixa do dia e lembrete da véspera.</p><span class="preco">sob orçamento</span></div>
         <div data-alvo data-nota="comissão automática"><span class="rot mono">financeiro</span><h4>Financeiro e comissões</h4><p>Taxas da maquininha, comissão por profissional e relatório do mês pronto.</p><span class="preco">sob orçamento</span></div>
@@ -684,7 +709,7 @@ section{padding-block:96px}
         <div><h4>Testado</h4><p>Testes automáticos conferem as regras antes de qualquer atualização ir ao ar.</p></div>
         <div><h4>Barato de manter</h4><p>Google, Cloudflare e GitHub nos planos grátis sempre que possível.</p></div>
         <div><h4>Sob medida</h4><p>O sistema segue a rotina da equipe, e não o contrário.</p></div>
-        <div><h4>Acompanhamento</h4><p>Ajustes depois da entrega, com conversa direta e sem intermediário.</p></div>
+        <div><h4>Acompanhamento</h4><p>Conversa direta comigo depois da entrega. O que está incluído fica escrito na proposta.</p></div>
       </div>
     </div>
   </section>
@@ -695,10 +720,18 @@ section{padding-block:96px}
       <p class="olho"><span class="aum">100×</span>Requisição</p>
       <h2>Me mande a queixa. <em>Eu devolvo a conduta.</em></h2>
       <p>Conte como é a rotina hoje e onde está o gargalo. Eu respondo com uma proposta clara, com prazos e valores.</p>
-      <a class="botao botao--cheio" href="https://wa.me/5585997712690?text=Ol%C3%A1%2C%20F%C3%A1bio!%20Vi%20o%20portf%C3%B3lio%20da%20FR%20Dev." target="_blank" rel="noopener" data-alvo data-nota="abrir requisição">Chamar no WhatsApp</a>
+      <form class="requisicao" id="requisicao" data-alvo data-nota="abrir requisição">
+        <label>Seu nome<input id="r-nome" autocomplete="name" required></label>
+        <label>Seu negócio e cidade<input id="r-negocio" required></label>
+        <label class="cheio">Qual é a queixa?<textarea id="r-queixa" required placeholder="Ex.: marco tudo por mensagem e me perco nos horários"></textarea></label>
+        <label class="cheio">Para quando?<select id="r-prazo"><option>Ainda estou pesquisando</option><option>Nos próximos 30 dias</option><option>De 1 a 3 meses</option><option>Mais para frente</option></select></label>
+        <div class="envio cheio"><button class="botao botao--cheio" type="submit">Abrir no meu e-mail</button><button class="botao" type="button" id="r-copiar">Copiar para o direct</button></div>
+        <p class="cheio" id="st" role="status"></p>
+        <p class="cheio">Esta página não guarda o que você escreve. A mensagem só sai quando você envia.</p>
+      </form>
       <div class="canais">
-        <div class="canal" data-alvo data-nota="copie aqui"><div><small>WhatsApp</small><b>(85) 99771-2690</b></div><button class="copiar" type="button" data-copia="(85) 99771-2690">copiar</button></div>
         <div class="canal"><div><small>E-mail</small><b>frnr.mv@icloud.com</b></div><button class="copiar" type="button" data-copia="frnr.mv@icloud.com">copiar</button></div>
+        <div class="canal"><div><small>Instagram</small><b><a href="https://www.instagram.com/frdevbr/" target="_blank" rel="noopener">@frdevbr</a></b></div></div>
       </div>
     </div>
   </section>
@@ -706,7 +739,7 @@ section{padding-block:96px}
 
 <footer class="rodape">
   <div class="wrap">
-    <span><b style="color:var(--branco)">FR</b> · Feito por Fábio Ranyeri · Fortaleza-CE</span>
+    <span><a class="logo" href="#inicio" aria-label="FR Dev, voltar ao início">FR<i></i>Dev</a> Feito por Fábio Ranyeri · Fortaleza-CE</span>
     <span>Telas com dados fictícios · lâminas do acervo, sem identificação.</span>
   </div>
 </footer>
@@ -754,6 +787,25 @@ section{padding-block:96px}
     var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
     b.textContent = 'selecionado'; setTimeout(function(){ b.textContent = 'copiar'; }, 1600);
   }
+
+  // requisição: monta a mensagem; quem envia é a própria pessoa, pelo e-mail ou pelo direct
+  var req = document.getElementById('requisicao'), st = document.getElementById('st');
+  function v(id){ return document.getElementById(id).value.trim(); }
+  function mensagem(){
+    return 'Oi, Fábio! Sou ' + v('r-nome') + ', de ' + v('r-negocio') + '.\n\n' + v('r-queixa') + '\n\nPrazo: ' + v('r-prazo').toLowerCase() + '.';
+  }
+  req.addEventListener('submit', function(e){
+    e.preventDefault();
+    st.textContent = 'Se o seu e-mail não abrir, use o botão de copiar.';
+    location.href = 'mailto:frnr.mv@icloud.com?subject=' + encodeURIComponent('Projeto para ' + v('r-negocio')) + '&body=' + encodeURIComponent(mensagem());
+  });
+  document.getElementById('r-copiar').addEventListener('click', function(){
+    if (!req.reportValidity()) return;
+    var falhou = function(){ st.textContent = 'Não consegui copiar. Escreva para frnr.mv@icloud.com.'; };
+    try { navigator.clipboard.writeText(mensagem()).then(function(){
+      st.innerHTML = 'Mensagem copiada. <a href="https://ig.me/m/frdevbr" target="_blank" rel="noopener">Abra o direct da FR Dev</a> e cole.';
+    }, falhou); } catch(e){ falhou(); }
+  });
 
   // revólver: marca o aumento da seção que está no meio da tela
   var secoes = [].slice.call(document.querySelectorAll('[data-aumento]'));

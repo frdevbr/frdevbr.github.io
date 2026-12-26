@@ -208,7 +208,7 @@ footer small a{color:#D1D5DB}
 </head>
 <body>
 
-<div class="demo">Site demonstrativo de uma clínica fictícia, feito pela FR Dev. <a href="https://wa.me/5585997712690?text=Ol%C3%A1%2C%20F%C3%A1bio!%20Vi%20o%20site%20modelo%20da%20Cl%C3%ADnica%20VetDev%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um site assim →</a></div>
+<div class="demo">Site demonstrativo de uma clínica fictícia, feito pela FR Dev. <a href="https://frdevbr.github.io/#contato" target="_blank" rel="noopener">Quero um site assim →</a></div>
 
 <header>
   <div class="cx nav">
@@ -334,7 +334,7 @@ footer small a{color:#D1D5DB}
           <label>Período<select name="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
           <div class="cheio"><button class="btn btn-p" type="submit" style="width:100%;justify-content:center"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pelo WhatsApp</button></div>
           <p class="aviso cheio" id="erro" role="alert"></p>
-          <p class="aviso cheio">Nesta demonstração, a mensagem vai para o WhatsApp da FR Dev.</p>
+          <p class="aviso cheio" id="demo-msg" role="status">Nesta demonstração, nada é enviado: a mensagem pronta aparece aqui.</p>
         </form>
       </div>
       <aside class="cartao" aria-labelledby="t-horas">
@@ -399,7 +399,7 @@ footer small a{color:#D1D5DB}
       <b>Gostou? A sua clínica pode ter um assim.</b>
       Com a sua marca, as suas fotos e os seus serviços. Funciona no celular, aparece no Google e o cliente agenda pelo WhatsApp.
     </div>
-    <a class="btn" style="background:#2BC4AC;color:#062420" href="https://wa.me/5585997712690?text=Ol%C3%A1%2C%20F%C3%A1bio!%20Vi%20o%20site%20modelo%20da%20Cl%C3%ADnica%20VetDev%20e%20quero%20um%20assim." target="_blank" rel="noopener">Falar com a FR Dev</a>
+    <a class="btn" style="background:#2BC4AC;color:#062420" href="https://frdevbr.github.io/#contato" target="_blank" rel="noopener">Falar com a FR Dev</a>
     <small>Clínica VetDev é uma clínica fictícia, criada pela <a href="https://frdevbr.github.io/">FR Dev</a> para demonstração. Nomes, telefones e endereço são exemplos. Fotos: Jonatan Bustos, Alexander Mass, Denys Sergushkin, Karlo Tottoc e Karsten Winegeart, via <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.</small>
   </div>
 </footer>
@@ -478,8 +478,7 @@ function atualizar(){
 }
 atualizar();setInterval(atualizar,60000);
 
-// ---------- agendamento: monta a mensagem e abre o WhatsApp ----------
-const ZAP='5585997712690';
+// ---------- agendamento: na demonstração, a mensagem pronta aparece na própria página ----------
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
   const f=new FormData(e.target), erro=document.getElementById('erro');
@@ -490,8 +489,8 @@ document.getElementById('form').addEventListener('submit',e=>{
   if(f.get('dia')){const [y,m,d]=f.get('dia').split('-');dia=`${d}/${m}`}
   const msg=`Olá! Sou ${nome} e quero agendar ${f.get('servico').toLowerCase()} para ${pet} (${f.get('especie').toLowerCase()}).`+
     (dia?` Prefiro o dia ${dia}, ${f.get('periodo').toLowerCase()}.`:` Prefiro o período da ${f.get('periodo').toLowerCase()}.`)+
-    `\n\n(Mensagem enviada pelo site demonstrativo da Clínica VetDev.)`;
-  window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+    '';
+  document.getElementById('demo-msg').textContent='Mensagem que chegaria à clínica: “'+msg+'”';
 });
 </script>
 </body>
