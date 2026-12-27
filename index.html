@@ -340,6 +340,12 @@ section{padding-block:96px}
 @keyframes cursor-pisca{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.logo i{animation:none}}
 
+/* depoimento dentro do caso */
+.fala{margin:0;padding:4px 0 0 58px;position:relative}
+.fala::before{content:"";position:absolute;left:4px;top:11px;width:22px;height:38px;background:var(--mint)}
+.fala p{font:500 clamp(18px,1.7vw,21px)/1.45 var(--f-titulo);color:var(--branco);text-wrap:pretty}
+.fala footer{margin-top:10px;color:var(--suave);font-size:14.5px}
+
 /* ficha de requisição (contato) */
 .requisicao{width:min(720px,100%);text-align:left;background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
 .requisicao label{display:grid;gap:7px;min-width:0;font-weight:600;font-size:15px}
@@ -409,7 +415,7 @@ section{padding-block:96px}
     </div>
     <div class="wrap">
       <div class="numeros">
-        <div data-alvo data-nota="no ar ou em teste"><b>14</b><span>projetos no ar ou em teste</span></div>
+        <div data-alvo data-nota="no ar ou em teste"><b>15</b><span>projetos no ar ou em teste</span></div>
         <div data-alvo data-nota="390 · 820 · 1280 px"><b>3 telas</b><span>celular, tablet e computador conferidos em cada entrega</span></div>
         <div data-alvo data-nota="fica com você"><b>É seu</b><span>domínio, dados e acessos no nome da sua empresa</span></div>
         <div data-alvo data-nota="dados protegidos"><b>LGPD</b><span>login, permissões e dados protegidos desde o início</span></div>
@@ -661,6 +667,26 @@ section{padding-block:96px}
             <div><dt>Evolução</dt><dd>Sistema próprio, com as regras da casa. A mesma ideia serve para clínica, estúdio, salão ou qualquer equipe que trabalha com hora marcada.</dd></div>
           </dl>
           <a class="link" href="https://www.acasambar.com.br" target="_blank" rel="noopener">Ver o site no ar ↗</a>
+        </div>
+      </article>
+
+      <article class="caso">
+        <div class="midia">
+          <figure class="tela foco" data-alvo data-nota="semana inteira">
+            <div class="barra"><i></i><i></i><i></i><span>painel da agenda</span></div>
+            <img src="img/karina-agenda.jpg" alt="Painel da agenda da Dra. Karina Macedo, com a semana de consultas em duas clínicas" loading="lazy" width="1400" height="875">
+          </figure>
+          <figure class="tela cel foco" data-alvo data-nota="o tutor escolhe"><img src="img/karina-agenda-cel.jpg" alt="Tela do tutor no celular, escolhendo o dia da consulta" loading="lazy" width="520" height="1125"></figure>
+        </div>
+        <div class="info">
+          <div class="protocolo"><b>P15-26</b><span class="status">● Em uso no dia a dia</span></div>
+          <h4>Agenda online da Dra. Karina Macedo</h4>
+          <dl class="laudo">
+            <div><dt>Queixa</dt><dd>Hematologista veterinária que atende em mais de uma clínica e marcava <b>uma consulta por uma</b>, à mão.</dd></div>
+            <div><dt>Conduta</dt><dd>Um <b>link</b> em que o tutor escolhe a clínica, o dia e o horário, preenche os dados do animal e <b>anexa exames</b>. Um horário marcado numa clínica some na outra.</dd></div>
+            <div><dt>Evolução</dt><dd>Ela chega à consulta com uma prévia do caso. O painel abre no celular como aplicativo, com lembretes e retornos.</dd></div>
+          </dl>
+          <blockquote class="fala" data-alvo data-nota="palavra de cliente"><p>“Na correria do dia, às vezes eu esquecia de confirmar uma consulta. Hoje mando só o link, e o tutor define o melhor dia e a melhor clínica. Facilitou bastante a minha rotina.”</p><footer>Karina Macedo, hematologista veterinária</footer></blockquote>
         </div>
       </article>
 
