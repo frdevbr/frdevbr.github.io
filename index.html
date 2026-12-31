@@ -59,24 +59,24 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Site institucional",
-       "description": "Serviços, contato, WhatsApp e páginas pensadas para aparecer no Google."
+       "name": "Site",
+       "description": "Seus serviços, contato, WhatsApp e páginas pensadas para aparecer no Google."
       }
      },
      {
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Portal de laudos",
-       "description": "Clínica e tutor recebem o laudo sozinhos, com login, histórico guardado e aviso por e-mail."
+       "name": "Laboratório e ensino",
+       "description": "Portais de laudo com aviso automático, lâminas virtuais e quiz ao vivo para aulas."
       }
      },
      {
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Agenda e comanda",
-       "description": "Agenda de vários profissionais, comanda, caixa do dia e lembrete da véspera."
+       "name": "Agenda online",
+       "description": "O cliente escolhe o dia e o horário. A equipe vê tudo lado a lado, com lembrete da véspera."
       }
      },
      {
@@ -84,7 +84,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Financeiro e comissões",
-       "description": "Taxas da maquininha, comissão por profissional e relatório do mês pronto."
+       "description": "Caixa do dia, taxas da maquininha, comissão por profissional e relatório do mês pronto."
       }
      },
      {
@@ -92,15 +92,15 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Sistemas internos",
-       "description": "Rotas de coleta, recebimento de amostras, estoque: aquela planilha que virou um app."
+       "description": "Estoque, rotas, controle de prazos: aquela planilha que virou um sistema."
       }
      },
      {
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Educação interativa",
-       "description": "Quiz ao vivo para aulas e treinamentos, lâminas virtuais e material didático."
+       "name": "Aplicativos",
+       "description": "Abrem no celular como aplicativo e podem funcionar até sem internet."
       }
      }
     ]
@@ -120,8 +120,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-/* Layout: a página é lida como uma lâmina ao microscópio. Abertura = campo da ocular (4×); cada seção é um aumento maior até o contato (100×).
-   Projetos são "casos" com protocolo, queixa, conduta e evolução. Setas de anotação de fotomicrografia apontam o que importa. */
+/* Layout: a lente do microscópio aponta para o negócio do cliente (site, agenda, aplicativo).
+   Projetos contam problema, o que foi feito e como ficou. Setas de anotação aparecem só sobre as telas. */
 :root{
   --noite:#0B1424;
   --navy:#0F1A2C;
@@ -144,17 +144,15 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{position:relative;background:var(--noite);color:var(--branco);font:400 16px/1.65 var(--f-texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;position:relative;background:var(--noite);color:var(--branco);font:400 16px/1.65 var(--f-texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
-h1,h2,h3,h4{font-family:var(--f-titulo);margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{font-family:var(--f-titulo);margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em}
-.olho{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
-.olho .aum{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 8px;border-radius:999px;border:1px solid rgba(43,196,172,.45);letter-spacing:.02em}
 
 /* topo */
 .topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(11,20,36,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
@@ -193,17 +191,11 @@ img{display:block;max-width:100%;height:auto}
 
 .ocular{position:relative;justify-self:center;width:min(100%,440px);display:flex;flex-direction:column;align-items:center;gap:16px}
 .campo{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 10px #0E1828,0 0 0 11px var(--linha),0 40px 90px rgba(0,0,0,.6)}
-.campo img{position:absolute;inset:-12%;width:124%;height:124%;max-width:none;object-fit:cover;animation:platina 26s ease-in-out infinite alternate;transform-origin:50% 50%}
-@keyframes platina{0%{transform:translate(-3%,-2%) scale(1.02)}50%{transform:translate(3%,1%) scale(1.06)}100%{transform:translate(-1%,3%) scale(1.03)}}
-.campo::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(0,0,0,.55) 74%,#000 86%);pointer-events:none}
+.campo img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;opacity:0;filter:blur(16px);transition:opacity .5s ease,filter .8s cubic-bezier(.2,.8,.2,1);animation:platina 26s ease-in-out infinite alternate}
+.campo img.on{opacity:1;filter:none}
+@keyframes platina{0%{transform:translate(-2%,-1.5%)}50%{transform:translate(2%,1%)}100%{transform:translate(-1%,2%)}}
+.campo::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(6,11,20,.5) 70%,#060B14 78%);pointer-events:none}
 .campo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.etiqueta-lamina{display:flex;align-items:stretch;width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--linha);background:var(--painel)}
-.etiqueta-lamina .fosco{flex:0 0 38%;padding:10px 12px;background:repeating-linear-gradient(135deg,#E9EDF2 0 6px,#DDE3EA 6px 12px);color:#0F1A2C}
-.etiqueta-lamina .fosco b{display:block;font:700 15px/1.1 var(--f-titulo)}
-.etiqueta-lamina .fosco span{display:block;font:500 13px/1.4 var(--f-mono);color:#33415A}
-.etiqueta-lamina .legenda{flex:1;padding:10px 14px;min-width:0}
-.etiqueta-lamina .legenda b{display:block;font:500 13px/1.35 var(--f-texto);color:var(--branco)}
-.etiqueta-lamina .legenda span{display:block;font:400 13px/1.5 var(--f-mono);color:var(--apagado)}
 
 .numeros{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linha)}
 .numeros > div{padding:22px 20px;border-right:1px solid var(--linha);min-width:0}
@@ -238,10 +230,6 @@ section{padding-block:96px}
 @media (max-width:520px){.ficha{grid-template-columns:1fr;gap:2px}.ficha dd{margin-bottom:10px}}
 
 /* casos (projetos) */
-.grupo{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin:72px 0 24px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
-.cabeca + .grupo{margin-top:0}
-.grupo h3{font-size:26px}
-.grupo span{color:var(--apagado)}
 .caso{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;margin-bottom:32px}
 .caso.inverte .midia{order:2}
 .midia{position:relative;min-width:0;padding:0 34px 30px 0}
@@ -258,7 +246,7 @@ section{padding-block:96px}
 .status{font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:var(--mint-fundo);color:var(--mint)}
 .status--dev{background:rgba(255,196,92,.12);color:var(--ambar)}
 .status--interno{background:rgba(143,184,255,.12);color:var(--azul)}
-.info h4{font-size:clamp(26px,2.8vw,34px);line-height:1.1}
+.info h3{font-size:clamp(26px,2.8vw,34px);line-height:1.1}
 .laudo{display:flex;flex-direction:column;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
 .laudo > div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 16px;border-bottom:1px solid var(--linha)}
 .laudo > div:last-child{border-bottom:0;background:rgba(43,196,172,.06)}
@@ -285,7 +273,7 @@ section{padding-block:96px}
 .cartao .capa.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 0;background:linear-gradient(160deg,#16253D,#0E1829)}
 .cartao .capa.dupla img{border-radius:12px 12px 0 0;height:auto;border:1px solid var(--linha);border-bottom:0}
 .cartao .corpo{display:flex;flex-direction:column;gap:12px;padding:20px 22px 24px;flex:1}
-.cartao h4{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.cartao h3{font-size:22px;line-height:1.15;letter-spacing:-.01em}
 .cartao p{color:var(--suave);font-size:15.5px}
 .cartao .link{margin-top:auto}
 .cartao .fila{display:flex;flex-direction:column;justify-content:center;gap:8px;height:100%;padding:18px 20px;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:22px 22px}
@@ -303,7 +291,7 @@ section{padding-block:96px}
 
 /* microfotografia: as fotos dos campos se juntam no panorama */
 .mosaico{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;aspect-ratio:16/10;background:#0A1220;transition:gap .6s ease}
-.mosaico i{display:block;background-image:url("img/lamina-3.jpg");background-size:600% 400%;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;outline:1px solid rgba(11,20,36,.0)}
+.mosaico i{display:block;background-image:url("img/lamina-3.webp");background-size:600% 400%;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;outline:1px solid rgba(11,20,36,.0)}
 .mosaico.solto{gap:5px}
 .mosaico.solto i{transform:translate(var(--sx),var(--sy)) scale(.92);opacity:.55;outline-color:rgba(43,196,172,.5)}
 .mosaico .progresso{position:absolute;left:12px;bottom:12px;font:500 12px/1 var(--f-mono);color:var(--branco);background:rgba(11,20,36,.82);border:1px solid var(--linha);border-radius:6px;padding:7px 9px}
@@ -360,9 +348,8 @@ section{padding-block:96px}
 .matriz > div:nth-last-child(-n+3){border-bottom:0}
 .matriz > div:hover{background:rgba(43,196,172,.05)}
 .matriz .rot{color:var(--apagado)}
-.matriz h4{font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.matriz h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
 .matriz p{color:var(--suave);font-size:15.5px}
-.matriz .preco{margin-top:auto;padding-top:6px;font-family:var(--f-mono);font-size:13px;color:var(--mint)}
 @media (max-width:900px){
   .matriz{grid-template-columns:1fr 1fr}
   .matriz > div{border-right:1px solid var(--linha)!important;border-bottom:1px solid var(--linha)!important}
@@ -376,19 +363,17 @@ section{padding-block:96px}
 }
 .jeito{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px;margin-top:64px}
 .jeito div{display:flex;flex-direction:column;gap:8px;min-width:0}
-.jeito h4{font-size:18px;line-height:1.3;font-weight:600;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
-.jeito h4::before{content:"";width:18px;height:2px;background:var(--mint)}
+.jeito h3{font-size:18px;line-height:1.3;font-weight:600;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.jeito h3::before{content:"";width:18px;height:2px;background:var(--mint)}
 .jeito p{color:var(--suave);font-size:15.5px}
 @media (max-width:900px){.jeito{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.jeito{grid-template-columns:1fr}}
 
 /* contato: requisição */
 .contato{position:relative;overflow:hidden;text-align:center}
-.contato .fundo{position:absolute;inset:0;background:url("img/lamina-fundo.jpg") center/cover;opacity:.16;filter:saturate(.8)}
-.contato::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,20,36,.35),var(--noite) 72%);pointer-events:none}
 .contato .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px}
 .contato h2{font-size:clamp(36px,5.6vw,72px);max-width:13em}
-.contato h2 em{font-style:normal;color:var(--mint)}
+.contato h2 em{display:block;font-style:normal;color:var(--mint)}
 .contato .wrap > p{color:var(--suave);font-size:18px;max-width:34em}
 .canais{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}
 .canal{display:flex;align-items:center;gap:14px;background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 14px 14px 18px;text-align:left;min-width:0}
@@ -398,12 +383,6 @@ section{padding-block:96px}
 .copiar:hover{border-color:var(--mint);color:var(--branco)}
 .rodape{border-top:1px solid var(--linha);padding-block:26px 90px;color:var(--apagado);font-size:13.5px}
 .rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-
-/* revólver de objetivas (mostra o aumento da seção) */
-.revolver{position:fixed;z-index:44;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(15,26,44,.9);border:1px solid var(--linha);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.revolver a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:34px;padding:0 8px;border-radius:999px;font:500 13px/1 var(--f-mono);color:var(--apagado);text-decoration:none;transition:background .25s,color .25s}
-.revolver a.ativo{background:var(--mint);color:#062420;font-weight:700}
-@media (max-width:420px){.revolver a{min-width:40px;padding:0 6px}}
 
 /* anotações (setas de fotomicrografia) */
 #notas{position:absolute;left:0;top:0;width:100%;height:0;z-index:35;pointer-events:none}
@@ -417,20 +396,10 @@ section{padding-block:96px}
 .nota .haste{transform-origin:var(--ox) var(--oy);animation:crava .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes crava{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
 
-/* seu cursor: retículo da ocular + coordenadas da platina */
-#reticulo{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:70;display:none}
-#reticulo svg{width:100%;height:100%;overflow:visible;transition:transform .2s}
-#reticulo span{position:absolute;left:30px;top:32px;font:500 12px/1 var(--f-mono);color:var(--mint);white-space:nowrap;background:rgba(11,20,36,.75);padding:3px 5px;border-radius:4px}
-#reticulo.sobre-algo svg{transform:scale(1.35)}
-@media (pointer:fine){
-  html.com-reticulo, html.com-reticulo *{cursor:none!important}
-  html.com-reticulo #reticulo{display:block}
-}
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  #notas,#reticulo{display:none!important}
-  html.com-reticulo, html.com-reticulo *{cursor:auto!important}
+  #notas{display:none!important}
 }
 
 /* marca nova: FR + cursor em bloco + Dev */
@@ -440,12 +409,6 @@ section{padding-block:96px}
 .rodape .logo{font-size:18px;margin-right:8px}
 @keyframes cursor-pisca{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.logo i{animation:none}}
-
-/* depoimento dentro do caso */
-.fala{margin:0;padding:4px 0 0 58px;position:relative}
-.fala::before{content:"";position:absolute;left:4px;top:11px;width:22px;height:38px;background:var(--mint)}
-.fala p{font:500 clamp(18px,1.7vw,21px)/1.45 var(--f-titulo);color:var(--branco);text-wrap:pretty}
-.fala footer{margin-top:10px;color:var(--suave);font-size:14.5px}
 
 /* ficha de requisição (contato) */
 .requisicao{width:min(720px,100%);text-align:left;background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
@@ -460,9 +423,73 @@ section{padding-block:96px}
 .requisicao #st:empty{display:none}
 .requisicao #st{color:var(--mint);font-size:15px}
 .canal a{text-decoration:none}
-.revolver{transition:opacity .2s,visibility .2s}
-@media (max-width:900px){.revolver:has(a[data-sec="contato"].ativo){opacity:0;visibility:hidden}}
 @media (max-width:560px){.requisicao{grid-template-columns:1fr}.requisicao .botao{width:100%;justify-content:center}}
+
+/* lente: cada botão troca o que está em foco, como o revólver do microscópio */
+.objetivas{position:relative;z-index:1;margin-top:16px;display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--navy);border:1px solid var(--linha)}
+.objetivas button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--suave);font:600 15px/1 var(--f-texto);cursor:pointer;transition:background .25s,color .25s}
+.objetivas button:hover{color:var(--branco)}
+.objetivas button[aria-pressed="true"]{background:var(--mint);color:#062420}
+
+/* menu do celular */
+.gaveta{display:none;position:relative}
+.gaveta summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--linha);border-radius:50%;cursor:pointer;list-style:none}
+.gaveta summary::-webkit-details-marker{display:none}
+.gaveta nav{position:absolute;right:0;top:54px;width:220px;padding:8px;border-radius:var(--raio);background:var(--painel);border:1px solid var(--linha);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.gaveta nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:9px;text-decoration:none;font-weight:600}
+.gaveta nav a:hover{background:rgba(43,196,172,.1)}
+@media (max-width:760px){.gaveta{display:block}.topo .wrap{gap:10px}}
+@media (max-width:350px){.topo .botao{padding:0 13px;font-size:14px}}
+.menu a{display:inline-flex;align-items:center;min-height:44px}
+.menu a[aria-current]{color:var(--mint)}
+.logo{padding-block:9px}
+
+/* fala de cliente */
+.fala{margin:0;padding:40px 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:22px 1fr;gap:0 26px;max-width:900px}
+.fala::before{content:"";width:22px;height:38px;margin-top:5px;background:var(--mint);grid-row:1/3}
+.fala p{font:500 clamp(20px,2.3vw,28px)/1.4 var(--f-titulo);letter-spacing:-.01em;text-wrap:pretty}
+.fala footer{margin-top:14px;color:var(--suave);font-size:15px}
+.fala a{color:var(--mint);text-underline-offset:3px}
+
+.autor .ponto{display:inline-flex;margin-top:5px;color:var(--mint);font-size:14px;font-weight:500;gap:9px;padding-left:4px}
+.autor{border-radius:22px;padding:10px 20px 10px 10px}
+.autor img{width:58px;height:58px}
+.sobre h2{font-size:clamp(32px,4.4vw,54px)}
+.retrato .lamina{position:absolute;right:-26px;bottom:64px;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px var(--noite),0 0 0 8px var(--linha),0 24px 50px rgba(0,0,0,.5)}
+.retrato figcaption{display:block;color:var(--suave);font-size:15px;max-width:24em}
+@media (max-width:900px){.retrato .lamina{right:-6px}}
+.caso{margin-bottom:88px}
+.cartoes--meio{margin-bottom:88px}
+.mais{border-top:1px solid var(--linha);padding-top:32px}
+.mais summary{display:flex;width:fit-content;max-width:100%;margin:0 auto;align-items:center;gap:14px;min-height:52px;padding:8px 24px;border:1px solid var(--linha);border-radius:26px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;transition:border-color .2s}
+.mais summary::-webkit-details-marker{display:none}
+.mais summary:hover{border-color:var(--mint)}
+.mais summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mint);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.mais[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.mais-corpo{padding-top:64px}
+.link{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(43,196,172,.45);text-underline-offset:5px;text-decoration-thickness:1px;padding:0}
+.link:hover{text-decoration-color:currentColor}
+.arroba{display:inline-flex;align-items:center;min-height:44px}
+.copiar{min-height:44px}
+.laudo dt,.status,.ficha dt{font-family:var(--f-texto);font-size:14px;letter-spacing:0;text-transform:none;font-weight:600}
+.canal small{font-family:var(--f-texto);font-size:14px;letter-spacing:0;text-transform:none}
+.chips span{font-family:var(--f-texto);font-size:14px}
+.h2-menor{font-size:clamp(28px,3.4vw,40px);margin-top:88px}
+.passos{list-style:none;counter-reset:p;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+.passos li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--mint);color:var(--mint);font:700 19px/1 var(--f-titulo)}
+.passos h3{font-size:21px;line-height:1.25;padding-top:8px}
+.passos p{color:var(--suave)}
+@media (max-width:900px){.passos{grid-template-columns:1fr}}
+.jeito{margin-top:72px;padding-top:48px;border-top:1px solid var(--linha)}
+.jeito h3::before{display:none!important}
+.pronta{display:grid;gap:10px;padding:16px;border-radius:12px;background:var(--mint-fundo)}
+.pronta[hidden]{display:none}
+.pronta textarea{min-height:150px!important}
+.requisicao #st{font-size:16px;font-weight:600}
+@media (max-width:640px){section{padding-block:72px}.caso,.cartoes--meio{margin-bottom:64px}.requisicao{scroll-margin-top:12px}.h2-menor{margin-top:64px}}
+@media (prefers-reduced-motion:reduce){.campo img{filter:none}}
+::selection{background:var(--mint);color:#062420}
 </style>
 
 </head>
@@ -471,163 +498,207 @@ section{padding-block:96px}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="FR Dev, início">FR<i></i>Dev</a>
     <nav class="menu" aria-label="Seções">
-      <a href="#sobre">Sobre</a>
       <a href="#casos">Projetos</a>
       <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="botao botao--cheio" href="#contato">Contar meu caso</a>
+    <a class="botao botao--cheio" href="#requisicao">Contar meu caso</a>
+    <details class="gaveta">
+      <summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"/></svg></summary>
+      <nav aria-label="Seções do site">
+        <a href="#casos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main>
-  <section class="abertura" id="inicio" data-aumento="4×" style="padding:0">
+  <section class="abertura" id="inicio" data-secao style="padding:0">
     <div class="wrap heroi">
       <div>
-        <p class="olho"><span class="aum">4×</span>FR Dev · Fortaleza-CE</p>
         <h1>Olá, eu sou Fábio. <em>Construo sites e sistemas para o seu negócio.</em></h1>
         <p class="lead">Sou patologista: meu trabalho é achar a causa do problema. Faço o mesmo com a rotina da sua empresa e crio <b>sites, agendas, portais e sistemas de gestão</b> que resolvem o que trava o dia a dia.</p>
         <div class="acoes">
-          <a class="botao botao--cheio" href="#casos" data-alvo data-nota="comece por aqui">Ver projetos</a>
-          <a class="botao" href="#contato" data-alvo data-nota="orçamento sem compromisso">Pedir um orçamento</a>
+          <a class="botao botao--cheio" href="#casos">Ver projetos</a>
+          <a class="botao" href="#requisicao">Pedir um orçamento</a>
         </div>
-        <div class="autor" data-alvo data-nota="quem faz">
-          <img src="img/fabio.jpg" alt="" width="768" height="1024">
-          <div><b>Fábio Ranyeri</b><span>Patologista veterinário · <span class="ponto mono" style="display:inline-flex">aceitando projetos</span></span></div>
+        <div class="autor">
+          <img src="img/fabio-384.webp" alt="" width="768" height="1024">
+          <div><b>Fábio Ranyeri</b><span>Patologista e desenvolvedor · <span style="display:inline;white-space:nowrap">Fortaleza-CE</span></span><span class="ponto">aceitando projetos</span></div>
         </div>
       </div>
-      <div class="ocular">
-        <div class="campo" data-alvo data-nota="lâmina real do acervo" data-ponto="0.2,0.24" role="img" aria-label="Campo do microscópio mostrando um corte histológico corado em H&amp;E, com a régua da ocular por cima">
-          <img src="img/lamina-ocular.jpg" alt="" width="1000" height="1000">
-          <svg viewBox="0 0 400 400" aria-hidden="true">
-            <g stroke="rgba(243,246,250,.75)" stroke-width="1.2" fill="none">
-              <line x1="200" y1="40" x2="200" y2="360"/>
-              <line x1="40" y1="200" x2="360" y2="200" stroke-opacity=".35"/>
-            </g>
-            <g stroke="rgba(243,246,250,.9)" stroke-width="1.4" id="regua"></g>
-            <g fill="rgba(243,246,250,.9)" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" id="regua-num"></g>
-          </svg>
+      <div class="ocular" id="ocular">
+        <div class="campo">
+          <img class="vista on" src="img/lente-site.webp" alt="Site da Casa Âmbar visto pela lente do microscópio" width="880" height="880" fetchpriority="high">
+          <img class="vista" data-src="img/lente-agenda.webp" alt="Calendário de uma agenda online visto pela lente do microscópio" width="880" height="880">
+          <img class="vista" data-src="img/lente-app.webp" alt="Aplicativo Hanbit visto pela lente do microscópio" width="880" height="880">
         </div>
-        <div class="etiqueta-lamina">
-          <div class="fosco"><b>FR DEV</b><span>2026 · H&amp;E</span><span>portfólio</span></div>
-          <div class="legenda"><b>Tumor misto benigno, glândula mamária, cadela</b><span>lâmina do acervo · sem identificação</span></div>
+        <div class="objetivas" role="group" aria-label="Escolher o que aparece na lente">
+          <button type="button" aria-pressed="true">Site</button>
+          <button type="button" aria-pressed="false">Agenda</button>
+          <button type="button" aria-pressed="false">Aplicativo</button>
         </div>
       </div>
     </div>
     <div class="wrap">
+      <blockquote class="fala">
+        <p>“Na correria do dia, às vezes eu esquecia de confirmar uma consulta. Hoje mando só o link, e o tutor define o melhor dia e a melhor clínica. Facilitou bastante a minha rotina.”</p>
+        <footer>Karina Macedo, hematologista veterinária, sobre a <a href="#karina">agenda online dela</a></footer>
+      </blockquote>
       <div class="numeros">
-        <div data-alvo data-nota="no ar ou em teste"><b>15</b><span>projetos no ar ou em teste</span></div>
-        <div data-alvo data-nota="390 · 820 · 1280 px"><b>3 telas</b><span>celular, tablet e computador conferidos em cada entrega</span></div>
-        <div data-alvo data-nota="fica com você"><b>É seu</b><span>domínio, dados e acessos no nome da sua empresa</span></div>
-        <div data-alvo data-nota="dados protegidos"><b>LGPD</b><span>login, permissões e dados protegidos desde o início</span></div>
+        <div><b>15</b><span>projetos, dos que já estão em uso aos que estão em desenvolvimento</span></div>
+        <div><b>3 telas</b><span>celular, tablet e computador conferidos em cada entrega</span></div>
+        <div><b>É seu</b><span>domínio, dados e acessos no nome da sua empresa</span></div>
+        <div><b>LGPD</b><span>login, permissões e dados protegidos desde o início</span></div>
       </div>
     </div>
   </section>
 
-  <section class="sobre" id="sobre" data-aumento="10×">
-    <div class="wrap grade2">
-      <figure class="retrato foco" data-alvo data-nota="o patologista">
-        <img src="img/fabio.jpg" alt="Fábio Ranyeri ao lado do microscópio, de jaleco do IFVET" loading="lazy" width="768" height="1024">
-        <figcaption class="mono"><span>Fábio Ranyeri</span><span>IFVET · Fortaleza</span></figcaption>
-      </figure>
-      <div>
-        <p class="olho"><span class="aum">10×</span>Sobre</p>
-        <h2 style="font-size:clamp(32px,4.4vw,54px);margin-top:14px">Conheço a rotina por dentro, porque vivo ela todo dia.</h2>
-        <div class="texto">
-          <p>Sou médico-veterinário patologista e sócio do IFVET. Os sistemas deste portfólio nasceram de problemas reais: <b>laudo mandado um por um no WhatsApp</b>, agenda em papel, rota de coleta montada de cabeça, comissão feita na calculadora.</p>
-          <p>Resolvi primeiro no meu laboratório. Depois, para clientes. Você conversa direto comigo, do primeiro rascunho até o sistema no ar.</p>
-        </div>
-        <dl class="ficha" data-alvo data-nota="sem intermediário">
-          <dt>Profissão</dt><dd>Patologista veterinário</dd>
-          <dt>Laboratório</dt><dd>IFVET Patologia Diagnóstica</dd>
-          <dt>Constrói</dt><dd>Portais de laudo, agenda e comanda, financeiro, sites</dd>
-          <dt>Atendimento</dt><dd>Direto com você, do início ao fim</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="casos" data-aumento="20×" style="padding-top:24px">
+  <section id="casos" data-secao>
     <div class="wrap">
       <div class="cabeca">
-        <p class="olho"><span class="aum">20×</span>Projetos</p>
-        <h2>Cada projeto, um caso resolvido.</h2>
-        <p>Queixa, conduta e evolução, como num laudo. Todas as telas usam dados fictícios: nenhum laudo, animal ou tutor real aparece aqui.</p>
+        <h2>Cada projeto começa por um problema real.</h2>
+        <p>Veja o que travava, o que eu fiz e como ficou. Os dados nas agendas e nos laudos são fictícios.</p>
       </div>
-
-      <div class="grupo"><h3>Saúde animal</h3><span class="mono">laboratórios · ensino · logística</span></div>
 
       <article class="caso">
         <div class="midia">
-          <figure class="tela foco" data-alvo data-nota="laudo liberado">
-            <div class="barra"><i></i><i></i><i></i><span>laudos.ifvet.com.br</span></div>
-            <img src="img/portal-lista.jpg" alt="Área da clínica no portal de laudos, com laudos liberados e em andamento" loading="lazy" width="1400" height="875">
+          <figure class="tela foco" data-nota="arrastar para remarcar">
+            <div class="barra"><i></i><i></i><i></i><span>acasambar.com.br · agenda da equipe</span></div>
+            <img src="img/ca-agenda-1280.webp" srcset="img/ca-agenda-640.webp 640w, img/ca-agenda-1280.webp 1280w" sizes="(max-width:640px) 92vw, 620px" alt="Agenda do dia com todos os profissionais lado a lado" loading="lazy" width="1280" height="800">
           </figure>
-          <figure class="tela cel foco" data-alvo data-nota="no celular da clínica"><img src="img/portal-lista-cel.jpg" alt="Portal de laudos no celular" loading="lazy" width="520" height="1125"></figure>
+          <figure class="tela cel foco" data-nota="agenda em lista"><img src="img/ca-agenda-cel-390.webp" srcset="img/ca-agenda-cel-195.webp 195w, img/ca-agenda-cel-390.webp 390w" sizes="(max-width:900px) 25vw, 170px" alt="Agenda do dia no celular, em lista" loading="lazy" width="390" height="844"></figure>
         </div>
         <div class="info">
-          <div class="protocolo"><b>P01-26</b><span class="status">● Em uso por clínicas parceiras</span></div>
-          <h4>Portal de laudos IFVET</h4>
+          <div class="protocolo"><span class="status">Em uso pela equipe</span></div>
+          <h3>Agenda, comanda e financeiro de uma clínica multiprofissional</h3>
           <dl class="laudo">
-            <div><dt>Queixa</dt><dd>Laudos enviados <b>um por um</b> no WhatsApp e no e-mail. A clínica perguntava toda hora se o laudo tinha saído.</dd></div>
-            <div><dt>Conduta</dt><dd>Área da clínica com login, código para o tutor, <b>requisição digital</b> em 5 passos e a bancada do laboratório por trás.</dd></div>
-            <div><dt>Evolução</dt><dd>O laudo aparece para a clínica na hora em que é liberado, com aviso por e-mail.</dd></div>
+            <div><dt>Problema</dt><dd>Casa Âmbar (fisioterapia, estética, Pilates e Yoga) pagava um sistema genérico que não seguia as regras da casa.</dd></div>
+            <div><dt>O que fiz</dt><dd><b>Agenda</b> de todos os profissionais lado a lado, <b>comanda e caixa</b>, taxas da maquininha, <b>comissão automática</b>, ficha com anamnese e contrato assinado no celular. No celular, a agenda vira lista do dia, semana e mês, como nos apps.</dd></div>
+            <div><dt>Como ficou</dt><dd>Sistema próprio, com as regras da casa. A mesma ideia serve para clínica, estúdio, salão ou qualquer equipe que trabalha com hora marcada.</dd></div>
           </dl>
-          <div class="chips"><span>Apps Script</span><span>Google Drive</span><span>Cloudflare</span><span>testes automáticos</span></div>
-          <a class="link" href="https://laudos.ifvet.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
         </div>
       </article>
 
       <article class="caso inverte">
         <div class="midia">
-          <figure class="tela foco" data-alvo data-nota="laudos do dia">
-            <div class="barra"><i></i><i></i><i></i><span>laudos.laforvet.com.br</span></div>
-            <img src="img/laforvet-portal.jpg" alt="Área da clínica no portal do Laforvet, com os laudos do dia, busca e filtros" loading="lazy" width="1400" height="875">
+          <figure class="tela foco" data-nota="semana inteira">
+            <div class="barra"><i></i><i></i><i></i><span>painel da agenda</span></div>
+            <img src="img/karina-agenda-1400.webp" srcset="img/karina-agenda-700.webp 700w, img/karina-agenda-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Painel da agenda da Dra. Karina Macedo, com a semana de consultas em duas clínicas" loading="lazy" width="1400" height="875">
           </figure>
-          <figure class="tela cel foco" data-alvo data-nota="versão nova do laudo"><img src="img/laforvet-portal-cel.jpg" alt="Portal do Laforvet no celular, com laudo novo e atualizado" loading="lazy" width="520" height="1125"></figure>
+          <figure class="tela cel foco" data-nota="o tutor escolhe"><img src="img/karina-agenda-cel-520.webp" srcset="img/karina-agenda-cel-260.webp 260w, img/karina-agenda-cel-520.webp 520w" sizes="(max-width:900px) 25vw, 170px" alt="Tela do tutor no celular, escolhendo o dia da consulta" loading="lazy" width="520" height="1125"></figure>
         </div>
         <div class="info">
-          <div class="protocolo"><b>P07-26</b><span class="status">● No ar</span></div>
-          <h4>Portal de laudos do Laforvet</h4>
+          <div class="protocolo"><span class="status">Em uso no dia a dia</span></div>
+          <h3 id="karina">Agenda online da Dra. Karina Macedo</h3>
           <dl class="laudo">
-            <div><dt>Queixa</dt><dd>Muitos PDFs de laudo por dia, separados e mandados <b>à mão</b> para cada clínica e cada tutor.</dd></div>
-            <div><dt>Conduta</dt><dd>A equipe arrasta os PDFs do dia de uma vez. O portal <b>lê o atendimento, o animal, o tutor e os exames</b> de cada laudo e entrega para a clínica certa ou para o tutor. Laudo terceirizado entra separado, no mesmo atendimento.</dd></div>
-            <div><dt>Evolução</dt><dd>A clínica vê os laudos do dia com busca e <b>aviso por e-mail</b>. Laudo corrigido vira <b>versão nova</b>, e o tutor abre o dele com o número do atendimento e um código.</dd></div>
+            <div><dt>Problema</dt><dd>Hematologista veterinária que atende em mais de uma clínica e marcava <b>uma consulta por uma</b>, à mão.</dd></div>
+            <div><dt>O que fiz</dt><dd>Um <b>link</b> em que o tutor escolhe a clínica, o dia e o horário, preenche os dados do animal e <b>anexa exames</b>. Um horário marcado numa clínica some na outra.</dd></div>
+            <div><dt>Como ficou</dt><dd>Ela chega à consulta com uma prévia do caso. O painel abre no celular como aplicativo, com lembretes e retornos.</dd></div>
           </dl>
-          <div class="chips"><span>Cloudflare Workers</span><span>banco D1</span><span>PDFs no R2</span><span>leitura automática de PDF</span></div>
-          <a class="link" href="https://laudos.laforvet.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
         </div>
       </article>
 
+      <div class="cartoes cartoes--meio">
+        <article class="cartao">
+          <div class="capa foco" data-nota="reserva pelo site"><img src="img/ca-site-1400.webp" srcset="img/ca-site-700.webp 700w, img/ca-site-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Página inicial do site da Casa Âmbar, com os botões Reservar minha aula e Conhecer a casa" loading="lazy" width="1400" height="875"></div>
+          <div class="corpo">
+            <div class="protocolo"><span class="status">No ar</span></div>
+            <h3>Site da Casa Âmbar</h3>
+            <p>Yoga, Pilates, estética e fisioterapia numa página só, com reserva de aula e contato pelo WhatsApp.</p>
+            <a class="link" href="https://www.acasambar.com.br" target="_blank" rel="noopener">acasambar.com.br</a>
+          </div>
+        </article>
+        <article class="cartao">
+          <div class="capa foco"><img src="img/laforvet-site-1400.webp" srcset="img/laforvet-site-700.webp 700w, img/laforvet-site-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Página inicial do site do Laforvet" loading="lazy" width="1400" height="875"></div>
+          <div class="corpo">
+            <div class="protocolo"><span class="status">No ar</span></div>
+            <h3>Site do Laforvet</h3>
+            <p>Os exames separados por área, pedido de busca de material pelo WhatsApp com a mensagem pronta e os horários de cada dia.</p>
+            <a class="link" href="https://www.laforvet.com.br" target="_blank" rel="noopener">laforvet.com.br</a>
+          </div>
+        </article>
+        <article class="cartao">
+          <div class="capa foco"><img src="img/vetdev-site-1400.webp" srcset="img/vetdev-site-700.webp 700w, img/vetdev-site-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Site modelo da Clínica VetDev em três estilos no celular" loading="lazy" width="1400" height="875"></div>
+          <div class="corpo">
+            <div class="protocolo"><span class="status">Demonstração</span></div>
+            <h3>Site modelo de clínica veterinária</h3>
+            <p>Uma clínica fictícia para você ver como ficaria a sua: três estilos com um toque, agendamento que abre pronto no WhatsApp e aviso de "aberto agora".</p>
+            <a class="link" href="https://frdevbr.github.io/clinica-modelo/" target="_blank" rel="noopener">Ver a demonstração</a>
+          </div>
+        </article>
+      </div>
+
       <article class="caso">
-        <div class="midia midia--micro">
-          <figure class="tela foco" data-alvo data-nota="a tela do patologista">
-            <div class="barra"><i></i><i></i><i></i><span>IFVET Microview · captura</span></div>
-            <img class="natural" src="img/microview.jpg" alt="Tela do IFVET Microview: imagem ao vivo do microscópio, escolha da objetiva de 4× a 100×, histologia ou citologia e botão Fotografar" loading="lazy" width="1600" height="735">
+        <div class="midia">
+          <figure class="tela foco" data-nota="laudos do dia">
+            <div class="barra"><i></i><i></i><i></i><span>laudos.laforvet.com.br</span></div>
+            <img src="img/laforvet-portal-1400.webp" srcset="img/laforvet-portal-700.webp 700w, img/laforvet-portal-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Área da clínica no portal do Laforvet, com os laudos do dia, busca e filtros" loading="lazy" width="1400" height="875">
           </figure>
-          <figure class="tela mini" data-alvo data-nota="80 campos, uma lâmina">
-            <div class="barra"><i></i><i></i><i></i><span>panorama</span></div>
-            <div class="mosaico" id="mosaico" role="img" aria-label="Fotos de vários campos do microscópio se juntando num panorama único de um carcinoma de mama">
-              <span class="medida">medida calibrada</span>
-              <span class="progresso" id="mosaico-txt">lâmina pronta ✓</span>
-            </div>
-          </figure>
+          <figure class="tela cel foco" data-nota="versão nova do laudo"><img src="img/laforvet-portal-cel-520.webp" srcset="img/laforvet-portal-cel-260.webp 260w, img/laforvet-portal-cel-520.webp 520w" sizes="(max-width:900px) 25vw, 170px" alt="Portal do Laforvet no celular, com laudo novo e atualizado" loading="lazy" width="520" height="1125"></figure>
         </div>
         <div class="info">
-          <div class="protocolo"><b>P02-26</b><span class="status status--dev">● Em desenvolvimento</span></div>
-          <h4>IFVET Microview: microfotografia e lâmina virtual</h4>
+          <div class="protocolo"><span class="status">No ar</span></div>
+          <h3>Portal de laudos do Laforvet</h3>
           <dl class="laudo">
-            <div><dt>Queixa</dt><dd>A lâmina só existia no microscópio. Para aula ou segunda opinião, era foto por foto e medida feita à mão.</dd></div>
-            <div><dt>Conduta</dt><dd>Programa ligado à câmera do microscópio: fotografa já no protocolo do caso, ajusta a luz, <b>mede com régua calibrada</b>, monta a prancha e copia a foto pronta para o Word do laudo. Também junta dezenas de campos num <b>panorama</b> e gera a <b>lâmina virtual</b> com zoom contínuo.</dd></div>
-            <div><dt>Evolução</dt><dd>As lâminas do acervo viram material de aula e base para telepatologia. Próximo passo: <b>contagem de núcleos e mitoses</b> na área padrão, com o patologista confirmando cada uma.</dd></div>
+            <div><dt>Problema</dt><dd>Muitos PDFs de laudo por dia, separados e mandados <b>à mão</b> para cada clínica e cada tutor.</dd></div>
+            <div><dt>O que fiz</dt><dd>A equipe arrasta os PDFs do dia de uma vez. O portal <b>lê o atendimento, o animal, o tutor e os exames</b> de cada laudo e entrega para a clínica certa ou para o tutor. Laudo terceirizado entra separado, no mesmo atendimento.</dd></div>
+            <div><dt>Como ficou</dt><dd>A clínica vê os laudos do dia com busca e <b>aviso por e-mail</b>. Laudo corrigido vira <b>versão nova</b>, e o tutor abre o dele com o número do atendimento e um código.</dd></div>
           </dl>
-          <p class="mono" style="color:var(--apagado)">Tudo roda no computador do laboratório: nenhuma imagem de paciente sai de lá.</p>
+          <a class="link" href="https://laudos.laforvet.com.br" target="_blank" rel="noopener">Ver no ar</a>
+        </div>
+      </article>
+
+      <article class="caso inverte">
+        <div class="midia midia--mesa">
+          <div class="mesa">
+            <figure class="tela fone foco" data-nota="comece por aqui"><img src="img/hanbit-inicio-640.webp" srcset="img/hanbit-inicio-320.webp 320w, img/hanbit-inicio-640.webp 640w" sizes="(max-width:900px) 45vw, 280px" alt="Tela inicial do Hanbit, com o convite para começar pelo alfabeto coreano" loading="lazy" width="640" height="1138"></figure>
+            <figure class="tela fone foco" data-nota="do alfabeto à frase"><img src="img/hanbit-aprender-640.webp" srcset="img/hanbit-aprender-320.webp 320w, img/hanbit-aprender-640.webp 640w" sizes="(max-width:900px) 45vw, 280px" alt="Trilha do Hanbit: vogais, consoantes e as próximas lições do alfabeto" loading="lazy" width="640" height="1138"></figure>
+          </div>
+        </div>
+        <div class="info">
+          <div class="protocolo"><span class="status">No ar</span></div>
+          <h3>Hanbit: coreano do zero, em português</h3>
+          <dl class="laudo">
+            <div><dt>Problema</dt><dd>Querer aprender coreano <b>sem saber ler uma letra</b>, com explicação em português e sem pagar por isso.</dd></div>
+            <div><dt>O que fiz</dt><dd>Uma trilha que começa pelo <b>alfabeto</b> e chega ao que cobra o <b>TOPIK I</b>, a prova oficial de coreano para iniciantes. Junto vêm áudio, jogos, diálogos, leitura e simulados.</dd></div>
+            <div><dt>Como ficou</dt><dd>Em 2 minutos a pessoa lê a primeira palavra. Depois, cada palavra volta para revisão antes de ser esquecida. <b>Grátis, sem cadastro</b> e funciona sem internet.</dd></div>
+          </dl>
+          <div class="chips"><span>instala no celular</span><span>funciona offline</span></div>
+          <a class="link" href="https://hanbit-e7a.pages.dev/" target="_blank" rel="noopener">Abrir o Hanbit</a>
+        </div>
+      </article>
+
+      <details class="mais">
+        <summary><span>Ver mais 9 projetos de laboratório e ensino</span></summary>
+        <div class="mais-corpo">
+      <article class="caso">
+        <div class="midia">
+          <figure class="tela foco" data-nota="laudo liberado">
+            <div class="barra"><i></i><i></i><i></i><span>laudos.ifvet.com.br</span></div>
+            <img src="img/portal-lista-1400.webp" srcset="img/portal-lista-700.webp 700w, img/portal-lista-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Área da clínica no portal de laudos, com laudos liberados e em andamento" loading="lazy" width="1400" height="875">
+          </figure>
+          <figure class="tela cel foco" data-nota="no celular da clínica"><img src="img/portal-lista-cel-520.webp" srcset="img/portal-lista-cel-260.webp 260w, img/portal-lista-cel-520.webp 520w" sizes="(max-width:900px) 25vw, 170px" alt="Portal de laudos no celular" loading="lazy" width="520" height="1125"></figure>
+        </div>
+        <div class="info">
+          <div class="protocolo"><span class="status">Em uso por clínicas parceiras</span></div>
+          <h3>Portal de laudos IFVET</h3>
+          <dl class="laudo">
+            <div><dt>Problema</dt><dd>Laudos enviados <b>um por um</b> no WhatsApp e no e-mail. A clínica perguntava toda hora se o laudo tinha saído.</dd></div>
+            <div><dt>O que fiz</dt><dd>Área da clínica com login, código para o tutor, <b>requisição digital</b> em 5 passos e a bancada do laboratório por trás.</dd></div>
+            <div><dt>Como ficou</dt><dd>O laudo aparece para a clínica na hora em que é liberado, com aviso por e-mail.</dd></div>
+          </dl>
+          <a class="link" href="https://laudos.ifvet.com.br" target="_blank" rel="noopener">Ver no ar</a>
         </div>
       </article>
 
       <article class="caso inverte">
         <div class="midia" style="padding-right:0;padding-bottom:0">
-          <figure class="tela" data-alvo data-nota="diferenciais enquanto digita">
+          <figure class="tela" data-nota="diferenciais enquanto digita">
             <div class="barra"><i></i><i></i><i></i><span>Portal dos Residentes · Diferenciais</span></div>
             <div class="dif" role="img" aria-label="Exemplo da aba Diferenciais: a residente descreve congestão do encéfalo em bovino e o portal ordena os diagnósticos diferenciais">
               <div class="ent">
@@ -646,219 +717,167 @@ section{padding-block:96px}
           </figure>
         </div>
         <div class="info">
-          <div class="protocolo"><b>P09-26</b><span class="status">● Em uso pelas residentes</span></div>
-          <h4>Portal dos Residentes do LPPV-UnB</h4>
+          <div class="protocolo"><span class="status">Em uso pelas residentes</span></div>
+          <h3>Portal dos Residentes do LPPV-UnB</h3>
           <dl class="laudo">
-            <div><dt>Queixa</dt><dd>No Laboratório de Patologia e Perícia Veterinária da UnB, cada caso pedia pasta no Drive, laudo no modelo oficial e controle de prazo, tudo à mão.</dd></div>
-            <div><dt>Conduta</dt><dd>Portal com login próprio: cada entrada de <b>biópsia, citologia ou necropsia</b> cria a pasta no Drive, gera o <b>laudo em Word</b> no modelo oficial já preenchido e registra o caso. Painel de prazos, busca instantânea e etiqueta para o frasco.</dd></div>
-            <div><dt>Evolução</dt><dd>Aba <b>Diferenciais</b>: a residente descreve o que vê e o portal ordena as hipóteses numa base de <b>657 doenças</b> de 17 sistemas, com o que bate, o que fala contra e o que falta conferir.</dd></div>
+            <div><dt>Problema</dt><dd>No Laboratório de Patologia e Perícia Veterinária da UnB, cada caso pedia pasta no Drive, laudo no modelo oficial e controle de prazo, tudo à mão.</dd></div>
+            <div><dt>O que fiz</dt><dd>Portal com login próprio: cada entrada de <b>biópsia, citologia ou necropsia</b> cria a pasta no Drive, gera o <b>laudo em Word</b> no modelo oficial já preenchido e registra o caso. Painel de prazos, busca instantânea e etiqueta para o frasco.</dd></div>
+            <div><dt>Como ficou</dt><dd>Aba <b>Diferenciais</b>: a residente descreve o que vê e o portal ordena as hipóteses numa base de <b>657 doenças</b> de 17 sistemas, com o que bate, o que fala contra e o que falta conferir.</dd></div>
           </dl>
           <p class="mono" style="color:var(--apagado)">Apoio ao raciocínio: a conclusão é sempre do patologista. Roda no navegador, sem enviar nada para fora.</p>
-          <div class="chips"><span>Apps Script</span><span>Google Drive</span><span>Word automático</span><span>motor de diferenciais</span></div>
         </div>
       </article>
 
       <article class="caso">
         <div class="midia midia--mesa">
           <div class="mesa">
-            <figure class="tela fone foco" data-alvo data-nota="laudos do dia"><img src="img/foccus-laudos-cel.jpg" alt="Portal do Foccus no celular: laudos liberados, com busca, filtro por período e download de todos em ZIP" loading="lazy" width="640" height="1138"></figure>
-            <figure class="tela fone foco" data-alvo data-nota="PDF com QR Code"><img src="img/foccus-laudo-cel.jpg" alt="Laudo de hemograma e bioquímica do Foccus aberto no celular, com QR Code de conferência no rodapé" loading="lazy" width="640" height="1138"></figure>
+            <figure class="tela fone foco" data-nota="laudos do dia"><img src="img/foccus-laudos-cel-640.webp" srcset="img/foccus-laudos-cel-320.webp 320w, img/foccus-laudos-cel-640.webp 640w" sizes="(max-width:900px) 45vw, 280px" alt="Portal do Foccus no celular: laudos liberados, com busca, filtro por período e download de todos em ZIP" loading="lazy" width="640" height="1138"></figure>
+            <figure class="tela fone foco" data-nota="PDF com QR Code"><img src="img/foccus-laudo-cel-640.webp" srcset="img/foccus-laudo-cel-320.webp 320w, img/foccus-laudo-cel-640.webp 640w" sizes="(max-width:900px) 45vw, 280px" alt="Laudo de hemograma e bioquímica do Foccus aberto no celular, com QR Code de conferência no rodapé" loading="lazy" width="640" height="1138"></figure>
           </div>
         </div>
         <div class="info">
-          <div class="protocolo"><b>P14-26</b><span class="status status--dev">● Em desenvolvimento</span></div>
-          <h4>Sistema e portal de laudos do Foccus</h4>
+          <div class="protocolo"><span class="status status--dev">Em desenvolvimento</span></div>
+          <h3>Sistema e portal de laudos do Foccus</h3>
           <dl class="laudo">
-            <div><dt>Queixa</dt><dd>Laboratório de Goiânia com um sistema alugado do qual usa <b>menos da metade</b>, e o estoque controlado à mão.</dd></div>
-            <div><dt>Conduta</dt><dd>Sistema próprio, da <b>entrada da amostra à liberação do laudo</b>, com financeiro e estoque que baixa sozinho a cada exame. Do outro lado, o <b>portal das clínicas</b>: pedido, coleta, laudos e extrato.</dd></div>
-            <div><dt>Evolução</dt><dd>Em teste com dados fictícios. A clínica acha o laudo por animal, tutor ou período e baixa um por um ou <b>todos de uma vez</b>. O laudo compara com os exames anteriores do animal.</dd></div>
+            <div><dt>Problema</dt><dd>Laboratório de Goiânia com um sistema alugado do qual usa <b>menos da metade</b>, e o estoque controlado à mão.</dd></div>
+            <div><dt>O que fiz</dt><dd>Sistema próprio, da <b>entrada da amostra à liberação do laudo</b>, com financeiro e estoque que baixa sozinho a cada exame. Do outro lado, o <b>portal das clínicas</b>: pedido, coleta, laudos e extrato.</dd></div>
+            <div><dt>Como ficou</dt><dd>Em teste com dados fictícios. A clínica acha o laudo por animal, tutor ou período e baixa um por um ou <b>todos de uma vez</b>. O laudo compara com os exames anteriores do animal.</dd></div>
           </dl>
-          <div class="chips"><span>Cloudflare Workers</span><span>banco D1</span><span>laudo evolutivo</span><span>testes automáticos</span></div>
         </div>
       </article>
 
-      <div class="cartoes">
-        <article class="cartao" data-alvo data-nota="uma página por exame">
-          <div class="capa foco"><img src="img/ifvet-inicio.jpg" alt="Página inicial do site do IFVET" loading="lazy" width="1400" height="875"></div>
+        <div class="cartoes">
+        <article class="cartao">
+          <div class="capa foco"><img src="img/ifvet-inicio-1400.webp" srcset="img/ifvet-inicio-700.webp 700w, img/ifvet-inicio-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Página inicial do site do IFVET" loading="lazy" width="1400" height="875"></div>
           <div class="corpo">
-            <div class="protocolo"><b>P03-26</b><span class="status">● No ar</span></div>
-            <h4>Site do IFVET</h4>
+            <div class="protocolo"><span class="status">No ar</span></div>
+            <h3>Site do IFVET</h3>
             <p>Uma página para cada exame, em linguagem simples para o tutor e com a parte técnica para o veterinário.</p>
-            <a class="link" href="https://ifvet.com.br" target="_blank" rel="noopener">ifvet.com.br ↗</a>
+            <a class="link" href="https://ifvet.com.br" target="_blank" rel="noopener">ifvet.com.br</a>
           </div>
         </article>
-        <article class="cartao" data-alvo data-nota="resultado no telão">
-          <div class="capa foco"><img src="img/quiz-telao.jpg" alt="Telão do quiz ao vivo com a porcentagem de cada resposta" loading="lazy" width="1400" height="787"></div>
+        <article class="cartao">
+          <div class="capa foco"><img src="img/quiz-telao-1400.webp" srcset="img/quiz-telao-700.webp 700w, img/quiz-telao-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Telão do quiz ao vivo com a porcentagem de cada resposta" loading="lazy" width="1400" height="787"></div>
           <div class="corpo">
-            <div class="protocolo"><b>P04-26</b><span class="status">● No ar</span></div>
-            <h4>Quiz ao vivo</h4>
+            <div class="protocolo"><span class="status">No ar</span></div>
+            <h3>Quiz ao vivo</h3>
             <p>A turma lê o QR code, responde pelo celular e o resultado aparece no telão na hora, com placar e pódio.</p>
-            <a class="link" href="https://quiz.ifvet.com.br" target="_blank" rel="noopener">quiz.ifvet.com.br ↗</a>
+            <a class="link" href="https://quiz.ifvet.com.br" target="_blank" rel="noopener">quiz.ifvet.com.br</a>
           </div>
         </article>
-        <article class="cartao" data-alvo data-nota="zoom de 2× a 40×">
-          <div class="capa foco"><img src="img/lam-lamina.jpg" alt="Lâmina de histopatologia aberta no visualizador, com zoom e ferramentas" loading="lazy" width="1400" height="875"></div>
+        <article class="cartao">
+          <div class="capa dupla foco"><img src="img/moto-hoje-520.webp" srcset="img/moto-hoje-260.webp 260w, img/moto-hoje-520.webp 520w" sizes="(max-width:900px) 45vw, 280px" alt="Painel do dia com as rotas de cada motoboy" loading="lazy" width="520" height="1125"><img src="img/moto-rota-520.webp" srcset="img/moto-rota-260.webp 260w, img/moto-rota-520.webp 520w" sizes="(max-width:900px) 45vw, 280px" alt="Rota do motoboy com as paradas em ordem" loading="lazy" width="520" height="1125"></div>
           <div class="corpo">
-            <div class="protocolo"><b>P05-26</b><span class="status status--dev">● Em desenvolvimento</span></div>
-            <h4>Banco de lâminas virtuais</h4>
-            <p>As lâminas do programa abertas no navegador, com zoom de 2× a 40×, quiz "clique na lesão" e tour guiado pelo patologista.</p>
-          </div>
-        </article>
-        <article class="cartao" data-alvo data-nota="ordem mais curta">
-          <div class="capa dupla foco"><img src="img/moto-hoje.jpg" alt="Painel do dia com as rotas de cada motoboy" loading="lazy" width="520" height="1125"><img src="img/moto-rota.jpg" alt="Rota do motoboy com as paradas em ordem" loading="lazy" width="520" height="1125"></div>
-          <div class="corpo">
-            <div class="protocolo"><b>P06-26</b><span class="status status--interno">● Sistema interno</span></div>
-            <h4>Rotas de coleta</h4>
+            <div class="protocolo"><span class="status status--interno">Sistema interno</span></div>
+            <h3>Rotas de coleta</h3>
             <p>A recepção monta as rotas dos motoboys, o app acha a ordem mais curta e fecha o pagamento por quilômetro.</p>
           </div>
         </article>
-        <article class="cartao" data-alvo data-nota="busca de material">
-          <div class="capa foco"><img src="img/laforvet-site.jpg" alt="Página inicial do site do Laforvet" loading="lazy" width="1400" height="875"></div>
+ <article class="cartao">
+          <div class="capa"><div class="mosaico" id="mosaico" role="img" aria-label="Fotos de vários campos do microscópio se juntando numa imagem única"><span class="progresso" id="mosaico-txt">lâmina pronta ✓</span></div></div>
           <div class="corpo">
-            <div class="protocolo"><b>P10-26</b><span class="status">● No ar</span></div>
-            <h4>Site do Laforvet</h4>
-            <p>Os exames separados por área, pedido de busca de material pelo WhatsApp com a mensagem pronta e os horários de cada dia.</p>
-            <a class="link" href="https://www.laforvet.com.br" target="_blank" rel="noopener">laforvet.com.br ↗</a>
+            <div class="protocolo"><span class="status status--dev">Em desenvolvimento</span></div>
+            <h3>IFVET Microview</h3>
+            <p>Programa ligado à câmera do microscópio: fotografa, mede com régua calibrada, copia a foto pronta para o laudo e junta dezenas de campos numa lâmina virtual.</p>
           </div>
         </article>
-        <article class="cartao" data-alvo data-nota="três estilos">
-          <div class="capa foco"><img src="img/vetdev-site.jpg" alt="Site modelo da Clínica VetDev em três estilos no celular" loading="lazy" width="1400" height="875"></div>
+        <article class="cartao">
+          <div class="capa foco"><img src="img/lam-lamina-1400.webp" srcset="img/lam-lamina-700.webp 700w, img/lam-lamina-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Lâmina de histopatologia aberta no visualizador, com zoom e ferramentas" loading="lazy" width="1400" height="875"></div>
           <div class="corpo">
-            <div class="protocolo"><b>P11-26</b><span class="status">● Demonstração</span></div>
-            <h4>Site modelo de clínica veterinária</h4>
-            <p>Uma clínica fictícia para você ver como ficaria a sua: três estilos com um toque, agendamento que abre pronto no WhatsApp e aviso de "aberto agora".</p>
-            <a class="link" href="https://frdevbr.github.io/clinica-modelo/" target="_blank" rel="noopener">Ver a demonstração ↗</a>
+            <div class="protocolo"><span class="status status--dev">Em desenvolvimento</span></div>
+            <h3>Banco de lâminas virtuais</h3>
+            <p>As lâminas do programa abertas no navegador, com zoom de 2× a 40×, quiz "clique na lesão" e tour guiado pelo patologista.</p>
           </div>
         </article>
-        <article class="cartao" data-alvo data-nota="laudo com QR code">
-          <div class="capa foco"><img src="img/vetdev-lab.jpg" alt="Painel do sistema de laboratório com prazos, laudos atrasados e faturamento do mês" loading="lazy" width="1400" height="875"></div>
+        <article class="cartao">
+          <div class="capa foco"><img src="img/vetdev-lab-1400.webp" srcset="img/vetdev-lab-700.webp 700w, img/vetdev-lab-1400.webp 1400w" sizes="(max-width:640px) 92vw, 620px" alt="Painel do sistema de laboratório com prazos, laudos atrasados e faturamento do mês" loading="lazy" width="1400" height="875"></div>
           <div class="corpo">
-            <div class="protocolo"><b>P12-26</b><span class="status status--dev">● Em teste</span></div>
-            <h4>Sistema para laboratórios de patologia</h4>
+            <div class="protocolo"><span class="status status--dev">Em teste</span></div>
+            <h3>Sistema para laboratórios de patologia</h3>
             <p>Entrada de exames, modelos de laudo, PDF com até 3 assinaturas e QR code de conferência, fila de prazos e financeiro pela tabela de exames.</p>
-            <a class="link" href="https://laboifvet-cmd.github.io/frdevtestes-sistemalab/" target="_blank" rel="noopener">Ver a demonstração ↗</a>
+            <a class="link" href="https://laboifvet-cmd.github.io/frdevtestes-sistemalab/" target="_blank" rel="noopener">Ver a demonstração</a>
           </div>
         </article>
-        <article class="cartao" data-alvo data-nota="conferido em 390 px">
-          <div class="capa dupla foco"><img src="img/quiz-cel.jpg" alt="Pergunta do quiz no celular do aluno" loading="lazy" width="520" height="1125"><img src="img/lam-cel.jpg" alt="Lâmina virtual no celular" loading="lazy" width="520" height="1125"></div>
-          <div class="corpo">
-            <div class="protocolo"><b>Rotina</b><span class="status">● Celular primeiro</span></div>
-            <h4>Feito para a mão</h4>
-            <p>Todo projeto é desenhado e conferido no celular antes do computador, porque é ali que o veterinário e o tutor abrem.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="grupo"><h3>Gestão de clínicas</h3><span class="mono">agenda · comanda · financeiro</span></div>
-
-      <article class="caso inverte">
-        <div class="midia">
-          <figure class="tela foco" data-alvo data-nota="arrastar para remarcar">
-            <div class="barra"><i></i><i></i><i></i><span>acasambar.com.br · bancada</span></div>
-            <img src="img/ca-agenda.jpg" alt="Agenda do dia com todos os profissionais lado a lado" loading="lazy" width="1280" height="800">
-          </figure>
-          <figure class="tela cel foco" data-alvo data-nota="agenda em lista"><img src="img/ca-agenda-cel.jpg" alt="Agenda do dia no celular, em lista" loading="lazy" width="390" height="844"></figure>
         </div>
-        <div class="info">
-          <div class="protocolo"><b>P08-26</b><span class="status">● Em uso pela equipe</span></div>
-          <h4>Agenda, comanda e financeiro de uma clínica multiprofissional</h4>
-          <dl class="laudo">
-            <div><dt>Queixa</dt><dd>Casa Âmbar (fisioterapia, estética, Pilates e Yoga) pagava um sistema genérico que não seguia as regras da casa.</dd></div>
-            <div><dt>Conduta</dt><dd><b>Agenda</b> de todos os profissionais lado a lado, <b>comanda e caixa</b>, taxas da maquininha, <b>comissão automática</b>, ficha com anamnese e contrato assinado no celular. No celular, a agenda vira lista do dia, semana e mês, como nos apps.</dd></div>
-            <div><dt>Evolução</dt><dd>Sistema próprio, com as regras da casa. A mesma ideia serve para clínica, estúdio, salão ou qualquer equipe que trabalha com hora marcada.</dd></div>
-          </dl>
-          <a class="link" href="https://www.acasambar.com.br" target="_blank" rel="noopener">Ver o site no ar ↗</a>
         </div>
-      </article>
-
-      <article class="caso">
-        <div class="midia">
-          <figure class="tela foco" data-alvo data-nota="semana inteira">
-            <div class="barra"><i></i><i></i><i></i><span>painel da agenda</span></div>
-            <img src="img/karina-agenda.jpg" alt="Painel da agenda da Dra. Karina Macedo, com a semana de consultas em duas clínicas" loading="lazy" width="1400" height="875">
-          </figure>
-          <figure class="tela cel foco" data-alvo data-nota="o tutor escolhe"><img src="img/karina-agenda-cel.jpg" alt="Tela do tutor no celular, escolhendo o dia da consulta" loading="lazy" width="520" height="1125"></figure>
-        </div>
-        <div class="info">
-          <div class="protocolo"><b>P15-26</b><span class="status">● Em uso no dia a dia</span></div>
-          <h4>Agenda online da Dra. Karina Macedo</h4>
-          <dl class="laudo">
-            <div><dt>Queixa</dt><dd>Hematologista veterinária que atende em mais de uma clínica e marcava <b>uma consulta por uma</b>, à mão.</dd></div>
-            <div><dt>Conduta</dt><dd>Um <b>link</b> em que o tutor escolhe a clínica, o dia e o horário, preenche os dados do animal e <b>anexa exames</b>. Um horário marcado numa clínica some na outra.</dd></div>
-            <div><dt>Evolução</dt><dd>Ela chega à consulta com uma prévia do caso. O painel abre no celular como aplicativo, com lembretes e retornos.</dd></div>
-          </dl>
-          <blockquote class="fala" data-alvo data-nota="palavra de cliente"><p>“Na correria do dia, às vezes eu esquecia de confirmar uma consulta. Hoje mando só o link, e o tutor define o melhor dia e a melhor clínica. Facilitou bastante a minha rotina.”</p><footer>Karina Macedo, hematologista veterinária</footer></blockquote>
-        </div>
-      </article>
-
-      <div class="grupo"><h3>Aplicativos</h3><span class="mono">idiomas · celular</span></div>
-
-      <article class="caso">
-        <div class="midia midia--mesa">
-          <div class="mesa">
-            <figure class="tela fone foco" data-alvo data-nota="comece por aqui"><img src="img/hanbit-inicio.jpg" alt="Tela inicial do Hanbit, com o convite para começar pelo alfabeto coreano" loading="lazy" width="640" height="1138"></figure>
-            <figure class="tela fone foco" data-alvo data-nota="do alfabeto à frase"><img src="img/hanbit-aprender.jpg" alt="Trilha do Hanbit: vogais, consoantes e as próximas lições do alfabeto" loading="lazy" width="640" height="1138"></figure>
-          </div>
-        </div>
-        <div class="info">
-          <div class="protocolo"><b>P13-26</b><span class="status">● No ar</span></div>
-          <h4>Hanbit: coreano do zero, em português</h4>
-          <dl class="laudo">
-            <div><dt>Queixa</dt><dd>Querer aprender coreano <b>sem saber ler uma letra</b>, com explicação em português e sem pagar por isso.</dd></div>
-            <div><dt>Conduta</dt><dd>Uma trilha que começa pelo <b>alfabeto</b> e chega ao que cobra o <b>TOPIK I</b>, a prova oficial de coreano para iniciantes. Junto vêm áudio, jogos, diálogos, leitura e simulados.</dd></div>
-            <div><dt>Evolução</dt><dd>Em 2 minutos a pessoa lê a primeira palavra. Depois, cada palavra volta para revisão antes de ser esquecida. <b>Grátis, sem cadastro</b> e funciona sem internet.</dd></div>
-          </dl>
-          <div class="chips"><span>instala no celular</span><span>funciona offline</span><span>Cloudflare Pages</span></div>
-          <a class="link" href="https://hanbit-e7a.pages.dev/" target="_blank" rel="noopener">Abrir o Hanbit ↗</a>
-        </div>
-      </article>
+      </details>
     </div>
   </section>
 
-  <section class="servicos" id="servicos" data-aumento="40×">
+  <section class="servicos" id="servicos" data-secao>
     <div class="wrap">
       <div class="cabeca">
-        <p class="olho"><span class="aum">40×</span>Serviços</p>
         <h2>O que eu entrego.</h2>
-        <p>Cada sistema segue o jeito da sua equipe trabalhar. O domínio, os dados e os acessos ficam no nome da sua empresa.</p>
+        <p>Para clínica, loja, salão, café, escritório ou qualquer negócio que precise de um site ou de um sistema. Cada projeto tem orçamento próprio.</p>
       </div>
       <div class="matriz">
-        <div data-alvo data-nota="a porta de entrada"><span class="rot mono">site</span><h4>Site institucional</h4><p>Serviços, contato, WhatsApp e páginas pensadas para aparecer no Google.</p><span class="preco">sob orçamento</span></div>
-        <div data-alvo data-nota="laudo chega sozinho"><span class="rot mono">laudos</span><h4>Portal de laudos</h4><p>Clínica e tutor recebem o laudo sozinhos, com login, histórico guardado e aviso por e-mail.</p><span class="preco">sob orçamento</span></div>
-        <div data-alvo data-nota="vários profissionais"><span class="rot mono">agenda</span><h4>Agenda e comanda</h4><p>Agenda de vários profissionais, comanda, caixa do dia e lembrete da véspera.</p><span class="preco">sob orçamento</span></div>
-        <div data-alvo data-nota="comissão automática"><span class="rot mono">financeiro</span><h4>Financeiro e comissões</h4><p>Taxas da maquininha, comissão por profissional e relatório do mês pronto.</p><span class="preco">sob orçamento</span></div>
-        <div data-alvo data-nota="a planilha virou app"><span class="rot mono">rotina</span><h4>Sistemas internos</h4><p>Rotas de coleta, recebimento de amostras, estoque: aquela planilha que virou um app.</p><span class="preco">sob orçamento</span></div>
-        <div data-alvo data-nota="aula interativa"><span class="rot mono">ensino</span><h4>Educação interativa</h4><p>Quiz ao vivo para aulas e treinamentos, lâminas virtuais e material didático.</p><span class="preco">sob orçamento</span></div>
+        <div><h3>Site</h3><p>Seus serviços, contato, WhatsApp e páginas pensadas para aparecer no Google.</p></div>
+        <div><h3>Agenda online</h3><p>O cliente escolhe o dia e o horário. A equipe vê tudo lado a lado, com lembrete da véspera.</p></div>
+        <div><h3>Financeiro e comissões</h3><p>Caixa do dia, taxas da maquininha, comissão por profissional e relatório do mês pronto.</p></div>
+        <div><h3>Sistemas internos</h3><p>Estoque, rotas, controle de prazos: aquela planilha que virou um sistema.</p></div>
+        <div><h3>Aplicativos</h3><p>Abrem no celular como aplicativo e podem funcionar até sem internet.</p></div>
+        <div><h3>Laboratório e ensino</h3><p>Portais de laudo com aviso automático, lâminas virtuais e quiz ao vivo para aulas.</p></div>
       </div>
+      <h2 class="h2-menor">Como funciona</h2>
+      <ol class="passos">
+        <li><h3>Você me conta</h3><p>Como é a rotina hoje, o que atrapalha e o que você gostaria de ter.</p></li>
+        <li><h3>Eu mando a proposta</h3><p>O que vai ser feito, o prazo e o valor, tudo por escrito.</p></li>
+        <li><h3>Você acompanha</h3><p>Do primeiro rascunho até o site ou sistema no ar, falando direto comigo.</p></li>
+      </ol>
       <div class="jeito">
-        <div><h4>Bonito e simples</h4><p>Letras legíveis e botões fáceis de tocar, no celular, no tablet e no computador.</p></div>
-        <div><h4>Seguro</h4><p>Senha protegida, cada pessoa vê só o que é dela e nenhuma chave fica exposta no site.</p></div>
-        <div><h4>Testado</h4><p>Testes automáticos conferem as regras antes de qualquer atualização ir ao ar.</p></div>
-        <div><h4>Barato de manter</h4><p>Google, Cloudflare e GitHub nos planos grátis sempre que possível.</p></div>
-        <div><h4>Sob medida</h4><p>O sistema segue a rotina da equipe, e não o contrário.</p></div>
-        <div><h4>Acompanhamento</h4><p>Conversa direta comigo depois da entrega. O que está incluído fica escrito na proposta.</p></div>
+        <div><h3>Feito para o celular</h3><p>Todo projeto é desenhado e conferido no celular antes do computador, porque é ali que o seu cliente abre.</p></div>
+        <div><h3>Seguro</h3><p>Senha protegida, cada pessoa vê só o que é dela e nenhuma chave fica exposta no site.</p></div>
+        <div><h3>Testado</h3><p>Testes automáticos conferem as regras antes de qualquer atualização ir ao ar.</p></div>
+        <div><h3>Barato de manter</h3><p>Uso planos gratuitos de hospedagem sempre que possível.</p></div>
+        <div><h3>Sob medida</h3><p>O sistema segue a rotina da equipe, e não o contrário.</p></div>
+        <div><h3>Acompanhamento</h3><p>Conversa direta comigo depois da entrega. O que está incluído fica escrito na proposta.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="contato" id="contato" data-aumento="100×">
-    <div class="fundo" aria-hidden="true"></div>
+  <section class="sobre" id="sobre" data-secao>
+    <div class="wrap grade2">
+      <figure class="retrato foco">
+        <img src="img/fabio-768.webp" srcset="img/fabio-384.webp 384w, img/fabio-768.webp 768w" sizes="(max-width:640px) 92vw, 620px" alt="Fábio Ranyeri ao lado do microscópio, de jaleco do IFVET" loading="lazy" width="768" height="1024">
+        <div class="lamina"><img src="img/lamina-ocular-480.webp" alt="Tecido visto ao microscópio, de uma lâmina do acervo sem identificação" loading="lazy" width="480" height="480"></div>
+        <figcaption>No microscópio ou no sistema, a regra é a mesma: achar a causa antes de tratar.</figcaption>
+      </figure>
+      <div>
+        <h2>Conheço a rotina por dentro, porque vivo essa rotina todo dia.</h2>
+        <div class="texto">
+          <p>Sou médico-veterinário patologista e sócio do IFVET. Os sistemas deste portfólio nasceram de problemas reais: <b>laudo mandado um por um no WhatsApp</b>, agenda em papel, rota de coleta montada de cabeça, comissão feita na calculadora.</p>
+          <p>Resolvi primeiro no meu laboratório. Depois, para clientes de outras áreas. Você conversa direto comigo, do primeiro rascunho até o sistema no ar.</p>
+        </div>
+        <dl class="ficha">
+          <dt>Profissão</dt><dd>Patologista veterinário</dd>
+          <dt>Laboratório</dt><dd>IFVET Patologia Diagnóstica</dd>
+          <dt>Constrói</dt><dd>Sites, agendas, financeiro, aplicativos e portais</dd>
+          <dt>Atendimento</dt><dd>Direto com você, do início ao fim</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-secao>
     <div class="wrap">
-      <p class="olho"><span class="aum">100×</span>Requisição</p>
-      <h2>Me mande a queixa. <em>Eu devolvo a conduta.</em></h2>
-      <p>Conte como é a rotina hoje e onde está o gargalo. Eu respondo com uma proposta clara, com prazos e valores.</p>
-      <form class="requisicao" id="requisicao" data-alvo data-nota="abrir requisição">
+      <h2>Me conte o problema. <em>Eu devolvo a solução.</em></h2>
+      <p>Conte como é a rotina hoje e o que atrapalha. Eu respondo com uma proposta clara, com prazos e valores.</p>
+      <form class="requisicao" id="requisicao">
         <label>Seu nome<input id="r-nome" autocomplete="name" required></label>
-        <label>Seu negócio e cidade<input id="r-negocio" required></label>
-        <label class="cheio">Qual é a queixa?<textarea id="r-queixa" required placeholder="Ex.: marco tudo por mensagem e me perco nos horários"></textarea></label>
+        <label>Seu negócio e cidade<input id="r-negocio" autocomplete="organization" required></label>
+        <label class="cheio">O que você precisa?<textarea id="r-queixa" required placeholder="Ex.: quero um site para a minha loja, ou uma agenda para parar de marcar tudo por mensagem"></textarea></label>
         <label class="cheio">Para quando?<select id="r-prazo"><option>Ainda estou pesquisando</option><option>Nos próximos 30 dias</option><option>De 1 a 3 meses</option><option>Mais para frente</option></select></label>
-        <div class="envio cheio"><button class="botao botao--cheio" type="submit">Abrir no meu e-mail</button><button class="botao" type="button" id="r-copiar">Copiar para o direct</button></div>
-        <p class="cheio" id="st" role="status"></p>
+        <div class="envio cheio"><button class="botao botao--cheio" type="submit">Copiar e abrir o Instagram</button><button class="botao" type="button" id="r-email">Enviar por e-mail</button></div>
+        <div class="pronta cheio" id="pronta" hidden>
+          <p id="st" role="status"></p>
+          <label>Sua mensagem<textarea id="r-texto" readonly></textarea></label>
+          <a class="link" href="https://ig.me/m/frdevbr" target="_blank" rel="noopener">Abrir a conversa no Instagram</a>
+        </div>
         <p class="cheio">Esta página não guarda o que você escreve. A mensagem só sai quando você envia.</p>
       </form>
       <div class="canais">
         <div class="canal"><div><small>E-mail</small><b>frnr.mv@icloud.com</b></div><button class="copiar" type="button" data-copia="frnr.mv@icloud.com">copiar</button></div>
-        <div class="canal"><div><small>Instagram</small><b><a href="https://www.instagram.com/frdevbr/" target="_blank" rel="noopener">@frdevbr</a></b></div></div>
+        <div class="canal"><div><small>Instagram</small><b><a class="arroba" href="https://www.instagram.com/frdevbr/" target="_blank" rel="noopener">@frdevbr</a></b></div></div>
       </div>
     </div>
   </section>
@@ -867,38 +886,35 @@ section{padding-block:96px}
 <footer class="rodape">
   <div class="wrap">
     <span><a class="logo" href="#inicio" aria-label="FR Dev, voltar ao início">FR<i></i>Dev</a> Feito por Fábio Ranyeri · Fortaleza-CE</span>
-    <span>Telas com dados fictícios · lâminas do acervo, sem identificação.</span>
+    <span>Telas com dados fictícios · lâmina do acervo, sem identificação.</span>
   </div>
 </footer>
 
-<nav class="revolver" aria-label="Aumento: ir para a seção">
-  <a href="#inicio" data-sec="inicio" class="ativo">4×</a>
-  <a href="#sobre" data-sec="sobre">10×</a>
-  <a href="#casos" data-sec="casos">20×</a>
-  <a href="#servicos" data-sec="servicos">40×</a>
-  <a href="#contato" data-sec="contato">100×</a>
-</nav>
-
 <div id="notas" aria-hidden="true"></div>
-<div id="reticulo" aria-hidden="true">
-  <svg viewBox="-22 -22 44 44"><circle r="15" fill="none" stroke="#2BC4AC" stroke-width="1.5"/><g stroke="#F3F6FA" stroke-width="1.3"><line x1="-21" y1="0" x2="-6" y2="0"/><line x1="6" y1="0" x2="21" y2="0"/><line x1="0" y1="-21" x2="0" y2="-6"/><line x1="0" y1="6" x2="0" y2="21"/></g><g stroke="#2BC4AC" stroke-width="1"><line x1="-11" y1="-2" x2="-11" y2="2"/><line x1="11" y1="-2" x2="11" y2="2"/><line x1="-2" y1="-11" x2="2" y2="-11"/><line x1="-2" y1="11" x2="2" y2="11"/></g><circle r="1.4" fill="#2BC4AC"/></svg>
-  <span>x 0,0 · y 0,0</span>
-</div>
-
 <script>
 (function(){
   var raiz = document.documentElement;
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // régua da ocular (graticule): 100 divisões, número a cada 10
-  var regua = document.getElementById('regua'), num = document.getElementById('regua-num');
-  var ns = 'http://www.w3.org/2000/svg', html = '', txt = '';
-  for (var i = 0; i <= 100; i++){
-    var x = 100 + i * 2, alto = i % 10 === 0 ? 12 : (i % 5 === 0 ? 8 : 4);
-    html += '<line x1="' + x + '" y1="' + (200 - alto) + '" x2="' + x + '" y2="200"/>';
-    if (i % 10 === 0) txt += '<text x="' + x + '" y="' + (200 - 16) + '">' + (i / 10) + '</text>';
-  }
-  regua.innerHTML = html; num.innerHTML = txt;
+  // lente: troca o que está em foco; para sozinha quando a pessoa escolhe
+  (function(){
+    var oc = document.getElementById('ocular'), vistas = [].slice.call(oc.querySelectorAll('.vista')), bts = [].slice.call(oc.querySelectorAll('button')), atual = 0, timer = null;
+    function carregar(i){ var v = vistas[i]; if (v.dataset.src){ v.src = v.dataset.src; delete v.dataset.src; } }
+    function focar(i){
+      carregar(i); atual = i;
+      vistas.forEach(function(v, k){ v.classList.toggle('on', k === i); v.setAttribute('aria-hidden', k !== i); });
+      bts.forEach(function(b, k){ b.setAttribute('aria-pressed', k === i); });
+    }
+    bts.forEach(function(b, i){ b.addEventListener('click', function(){ clearInterval(timer); focar(i); }); });
+    focar(0);
+    window.addEventListener('load', function(){ carregar(1); carregar(2); });
+    if (!reduz) timer = setInterval(function(){ if (!document.hidden && window.scrollY < window.innerHeight * 1.5) focar((atual + 1) % vistas.length); }, 4500);
+  })();
+
+  // menu do celular fecha ao escolher, ao tocar fora e com Esc
+  var gav = document.querySelector('.gaveta');
+  document.addEventListener('click', function(e){ if (gav.open && (!gav.contains(e.target) || e.target.closest('nav a'))) gav.open = false; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && gav.open){ gav.open = false; gav.querySelector('summary').focus(); } });
 
   // copiar contato
   document.querySelectorAll('.copiar').forEach(function(b){
@@ -921,30 +937,38 @@ section{padding-block:96px}
   function mensagem(){
     return 'Oi, Fábio! Sou ' + v('r-nome') + ', de ' + v('r-negocio') + '.\n\n' + v('r-queixa') + '\n\nPrazo: ' + v('r-prazo').toLowerCase() + '.';
   }
+  var pronta = document.getElementById('pronta'), texto = document.getElementById('r-texto');
+  function mostrar(aviso){ texto.value = mensagem(); pronta.hidden = false; st.textContent = aviso; }
+  function copiarTexto(){
+    texto.focus(); texto.select(); texto.setSelectionRange(0, texto.value.length);
+    try { return document.execCommand('copy'); } catch(e){ return false; }
+  }
   req.addEventListener('submit', function(e){
     e.preventDefault();
-    st.textContent = 'Se o seu e-mail não abrir, use o botão de copiar.';
+    mostrar('');
+    if (copiarTexto()){
+      st.textContent = 'Mensagem copiada. Agora é só colar na conversa do Instagram e enviar.';
+      window.open('https://ig.me/m/frdevbr', '_blank', 'noopener');
+    } else {
+      st.textContent = 'Não consegui copiar sozinho. Copie o texto abaixo e cole na conversa do Instagram.';
+    }
+    pronta.scrollIntoView({ block: 'center' });
+  });
+  document.getElementById('r-email').addEventListener('click', function(){
+    if (!req.reportValidity()) return;
+    mostrar('Se o seu e-mail não abriu, copie o texto abaixo e mande pelo Instagram.');
     location.href = 'mailto:frnr.mv@icloud.com?subject=' + encodeURIComponent('Projeto para ' + v('r-negocio')) + '&body=' + encodeURIComponent(mensagem());
   });
-  document.getElementById('r-copiar').addEventListener('click', function(){
-    if (!req.reportValidity()) return;
-    var falhou = function(){ st.textContent = 'Não consegui copiar. Escreva para frnr.mv@icloud.com.'; };
-    try { navigator.clipboard.writeText(mensagem()).then(function(){
-      st.innerHTML = 'Mensagem copiada. <a href="https://ig.me/m/frdevbr" target="_blank" rel="noopener">Abra o direct da FR Dev</a> e cole.';
-    }, falhou); } catch(e){ falhou(); }
-  });
 
-  // revólver: marca o aumento da seção que está no meio da tela
-  var secoes = [].slice.call(document.querySelectorAll('[data-aumento]'));
-  var botoes = {};
-  document.querySelectorAll('.revolver a').forEach(function(a){ botoes[a.getAttribute('data-sec')] = a; });
-  function marcarAumento(){
+  // menu: marca a seção que está no meio da tela
+  var secoes = [].slice.call(document.querySelectorAll('[data-secao]')), itens = [].slice.call(document.querySelectorAll('.menu a'));
+  function marcarSecao(){
     var meio = window.innerHeight * .45, atual = secoes[0];
     secoes.forEach(function(s){ if (s.getBoundingClientRect().top <= meio) atual = s; });
-    Object.keys(botoes).forEach(function(k){ botoes[k].classList.toggle('ativo', k === atual.id); });
+    itens.forEach(function(a){ if (a.getAttribute('href') === '#' + atual.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
-  window.addEventListener('scroll', marcarAumento, { passive: true });
-  marcarAumento();
+  window.addEventListener('scroll', marcarSecao, { passive: true });
+  marcarSecao();
 
 
   // mosaico do panorama: monta as peças (sempre montado sem script)
@@ -973,7 +997,9 @@ section{padding-block:96px}
 
   // o panorama se monta quando aparece, e repete de vez em quando
   var pecas = [].slice.call(mos.querySelectorAll('i'));
+  var relogio = null;
   function soltar(){
+    clearInterval(relogio);
     pecas.forEach(function(p){
       p.style.setProperty('--sx', (Math.random() * 28 - 14) + 'px');
       p.style.setProperty('--sy', (Math.random() * 22 - 11) + 'px');
@@ -985,10 +1011,10 @@ section{padding-block:96px}
     var ordem = pecas.slice().sort(function(){ return Math.random() - .5; });
     ordem.forEach(function(p, i){ p.style.transitionDelay = (i * 45) + 'ms'; });
     mos.classList.remove('solto');
-    var k = 0, t = setInterval(function(){
+    var k = 0; clearInterval(relogio); var t = relogio = setInterval(function(){
       k += 4; mtxt.textContent = 'juntando campo ' + Math.min(k, 80) + ' de 80';
       if (k >= 80){ clearInterval(t); mtxt.textContent = 'lâmina pronta ✓'; }
-    }, 55);
+    }, 90);
   }
   if ('IntersectionObserver' in window){
     var rm = mos.getBoundingClientRect();
@@ -1002,107 +1028,31 @@ section{padding-block:96px}
     iom.observe(mos);
   }
 
-  // seu cursor vira o retículo, com as coordenadas da platina (em mm, como no charriot)
-  var ret = document.getElementById('reticulo'), coord = ret.querySelector('span');
-  if (window.matchMedia('(pointer: fine)').matches){
-    raiz.classList.add('com-reticulo');
-    var mx = -100, my = -100, vx = -100, vy = -100;
-    window.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; }, { passive: true });
-    document.addEventListener('pointerover', function(e){ ret.classList.toggle('sobre-algo', !!e.target.closest('a,button')); });
-    document.addEventListener('pointerleave', function(){ mx = my = -100; });
-    (function segue(){
-      vx += (mx - vx) * .35; vy += (my - vy) * .35;
-      ret.style.transform = 'translate(' + vx + 'px,' + vy + 'px)';
-      var px = (mx + window.scrollX) / 20, py = (my + window.scrollY) / 20;
-      coord.textContent = 'x ' + px.toFixed(1).replace('.', ',') + ' · y ' + py.toFixed(1).replace('.', ',');
-      requestAnimationFrame(segue);
-    })();
-  }
-
-  // anotações: setas de fotomicrografia que apontam o que importa
-  var camada = document.getElementById('notas');
-  var cores = ['#2BC4AC', '#F3F6FA', '#FFC45C', '#E7A3C8'];
-  var maximo = window.innerWidth < 700 ? 1 : 2, vivas = 0, ultimo = null;
-  var usados = [];
-
-  function visiveis(){
-    var h = window.innerHeight, w = window.innerWidth, l = [];
-    document.querySelectorAll('[data-nota]').forEach(function(el){
-      if (el === ultimo || usados.indexOf(el) >= 0) return;
-      var r = el.getBoundingClientRect();
-      if (r.top > 90 && r.bottom < h - 20 && r.width > 30 && r.left >= 0 && r.right <= w) l.push({ el: el, r: r });
-    });
-    return l;
-  }
-
+  // anotações: cada seta aparece uma vez, sempre dentro da imagem, no máximo 5 por visita
+  var camada = document.getElementById('notas'), cores = ['#2BC4AC', '#FFC45C'], feitas = 0, viva = false;
   function anotar(){
-    if (document.hidden || vivas >= maximo) return;
-    var l = visiveis(); if (!l.length) return;
-    var a = l[Math.floor(Math.random() * l.length)];
-    ultimo = a.el; usados.push(a.el);
-    var r = a.r, w = window.innerWidth, sy = window.scrollY, sx = window.scrollX;
-    // ponto que a seta toca: perto de um canto de cima da peça
-    var esquerda = (r.left + r.width / 2) > w / 2;
-    var px = esquerda ? r.left + Math.min(28, r.width * .2) : r.right - Math.min(28, r.width * .2);
-    var py = r.top + Math.min(24, r.height * .3);
-    var pt = a.el.getAttribute('data-ponto');
-    if (pt){ pt = pt.split(','); px = r.left + r.width * (esquerda ? +pt[0] : 1 - pt[0]); py = r.top + r.height * +pt[1]; }
-    // a seta vem de fora, de cima, na diagonal
-    var ang = esquerda ? -135 : -45;            // graus, de onde vem a cauda
-    var comp = 64;
-    var rad = ang * Math.PI / 180;
-    var tx = px + Math.cos(rad) * comp, ty = py + Math.sin(rad) * comp;
-    var cor = cores[Math.floor(Math.random() * cores.length)];
-    var tipo = Math.random() < .72 ? 'seta' : 'ponta';
-
+    if (document.hidden || viva || feitas >= 5) return;
+    var h = window.innerHeight, alvo = null;
+    document.querySelectorAll('[data-nota]').forEach(function(el){
+      if (alvo || el._feita || el.classList.contains('desfocado')) return;
+      var r = el.getBoundingClientRect();
+      if (r.width > 260 && r.height > 170 && r.top > 80 && r.bottom < h - 10) alvo = el;
+    });
+    if (!alvo) return;
+    alvo._feita = true; viva = true;
+    var r = alvo.getBoundingClientRect(), cor = cores[feitas++ % 2], comp = 46;
     var n = document.createElement('div');
-    n.className = 'nota';
-    n.style.setProperty('--cor', cor);
-    n.style.transform = 'translate(' + (px + sx) + 'px,' + (py + sy) + 'px)';
-    var dx = tx - px, dy = ty - py;
-    var giro = Math.atan2(-dy, -dx) * 180 / Math.PI; // direção da cauda para a ponta
-    var corpo;
-    if (tipo === 'seta'){
-      // seta cheia com contorno escuro, como em prancha de fotomicrografia
-      corpo = '<path d="M0 0 L-22 -11 L-17 -3.5 L-' + comp + ' -3.5 L-' + comp + ' 3.5 L-17 3.5 L-22 11 Z" fill="' + cor + '" stroke="#0B1424" stroke-width="1.6" stroke-linejoin="round"/>';
-    } else {
-      // ponta de seta solta (arrowhead)
-      corpo = '<path d="M0 0 L-24 -12 L-18 0 L-24 12 Z" fill="' + cor + '" stroke="#0B1424" stroke-width="1.6" stroke-linejoin="round"/>';
-    }
-    n.innerHTML = '<svg width="1" height="1" style="left:0;top:0"><g transform="rotate(' + giro + ')"><g class="haste" style="--ox:0px;--oy:0px">' + corpo + '</g></g></svg><span class="rot"></span>';
-    var rot = n.querySelector('.rot');
-    // rótulo na cauda da seta
-    var cauda = tipo === 'seta' ? comp : 26;
-    var cx = Math.cos(rad) * (cauda + 6), cy = Math.sin(rad) * (cauda + 6);
-    rot.style.left = (esquerda ? cx - 8 : cx + 8) + 'px';
-    rot.style.top = (cy - 24) + 'px';
-    if (esquerda) rot.style.transform = 'translateX(-100%)';
+    n.className = 'nota'; n.style.setProperty('--cor', cor);
+    n.style.transform = 'translate(' + (r.left + r.width * .42 + window.scrollX) + 'px,' + (r.top + r.height * .66 + window.scrollY) + 'px)';
+    n.innerHTML = '<svg width="1" height="1" style="left:0;top:0"><g transform="rotate(135)"><g class="haste" style="--ox:0px;--oy:0px"><path d="M0 0 L-22 -11 L-17 -3.5 L-' + comp + ' -3.5 L-' + comp + ' 3.5 L-17 3.5 L-22 11 Z" fill="' + cor + '" stroke="#0B1424" stroke-width="1.6" stroke-linejoin="round"/></g></g></svg><span class="rot"></span>';
+    var rot = n.querySelector('.rot'), txt = alvo.getAttribute('data-nota'), k = 0;
+    rot.style.left = '18px'; rot.style.top = '-60px';
     camada.appendChild(n);
-    vivas++;
-    // o rótulo nunca sai da tela
-    rot.textContent = a.el.getAttribute('data-nota');
-    var rr = rot.getBoundingClientRect(), ajuste = 0;
-    if (rr.left < 8) ajuste = 8 - rr.left;
-    if (rr.right > w - 8) ajuste = (w - 8) - rr.right;
-    if (ajuste) rot.style.left = (parseFloat(rot.style.left) + ajuste) + 'px';
-    rot.textContent = '';
     requestAnimationFrame(function(){ n.classList.add('on'); });
-
-    var texto = a.el.getAttribute('data-nota'), k = 0;
-    (function digita(){
-      rot.textContent = texto.slice(0, ++k);
-      if (k < texto.length) setTimeout(digita, 38); else n.classList.add('pronta');
-    })();
-    a.el.style.transition = 'box-shadow .3s';
-    a.el.style.boxShadow = '0 0 0 1.5px ' + cor + '88';
-    setTimeout(function(){
-      n.classList.remove('on'); a.el.style.boxShadow = '';
-      setTimeout(function(){ n.remove(); vivas--; }, 400);
-      setTimeout(function(){ var i = usados.indexOf(a.el); if (i >= 0) usados.splice(i, 1); }, 6000);
-    }, 2600 + texto.length * 38);
+    (function digita(){ rot.textContent = txt.slice(0, ++k); if (k < txt.length) setTimeout(digita, 38); else n.classList.add('pronta'); })();
+    setTimeout(function(){ n.classList.remove('on'); setTimeout(function(){ n.remove(); viva = false; }, 400); }, 2800 + txt.length * 38);
   }
-  setTimeout(anotar, 900);
-  setInterval(anotar, 1700);
+  setInterval(anotar, 1200);
 })();
 </script>
 </body>
