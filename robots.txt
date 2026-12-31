@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /instagram/
+
+Sitemap: https://frdevbr.github.io/sitemap.xml
