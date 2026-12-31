@@ -487,6 +487,7 @@ section{padding-block:96px}
 .pronta[hidden]{display:none}
 .pronta textarea{min-height:150px!important}
 .requisicao #st{font-size:16px;font-weight:600}
+.requisicao .prazo{color:var(--branco);font-size:16px;font-weight:600;margin-bottom:-10px}
 @media (max-width:640px){section{padding-block:72px}.caso,.cartoes--meio{margin-bottom:64px}.requisicao{scroll-margin-top:12px}.h2-menor{margin-top:64px}}
 @media (prefers-reduced-motion:reduce){.campo img{filter:none}}
 ::selection{background:var(--mint);color:#062420}
@@ -861,7 +862,7 @@ section{padding-block:96px}
   <section class="contato" id="contato" data-secao>
     <div class="wrap">
       <h2>Me conte o problema. <em>Eu devolvo a solução.</em></h2>
-      <p>Conte como é a rotina hoje e o que atrapalha. Eu respondo com uma proposta clara, com prazos e valores.</p>
+      <p>Conte como é a rotina hoje e o que atrapalha. Depois da conversa, você recebe uma proposta clara, com prazo e valor.</p>
       <form class="requisicao" id="requisicao">
         <label>Seu nome<input id="r-nome" autocomplete="name" required></label>
         <label>Seu negócio e cidade<input id="r-negocio" autocomplete="organization" required></label>
@@ -873,6 +874,7 @@ section{padding-block:96px}
           <label>Sua mensagem<textarea id="r-texto" readonly></textarea></label>
           <a class="link" href="https://ig.me/m/frdevbr" target="_blank" rel="noopener">Abrir a conversa no Instagram</a>
         </div>
+        <p class="cheio prazo">Respondo em até 1 dia útil.</p>
         <p class="cheio">Esta página não guarda o que você escreve. A mensagem só sai quando você envia.</p>
       </form>
       <div class="canais">
